@@ -1,0 +1,5 @@
+{
+  "name": "kproductivity Website",
+  "description": "Minimal web server scaffold for the imported kproductivity/website repository.",
+  "requestFramePermissions": []
+}
