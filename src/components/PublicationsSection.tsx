@@ -4,23 +4,39 @@ import {
   BookOpen,
   Check,
   Copy,
+  Download,
   Search,
   X,
 } from 'lucide-react';
 import {
+  ALL_BIBTEX_EXPORT,
   PUBLICATIONS,
   type Publication,
   type PublicationTopic,
-} from '../data/profile';
+  type PublicationType,
+} from '../data/publications';
 import researchDeskImg from '../assets/images/research_monograph_desk_1798491686818.jpg';
 
 const TOPICS: Array<'All' | PublicationTopic> = [
   'All',
   'Cultural Economics',
   'Operational Research',
-  'Survey Methods',
+  'Survey & Data',
   'Productivity & Strategy',
+  'Policy & Economy',
 ];
+
+const TYPES: Array<'All Types' | PublicationType> = [
+  'All Types',
+  'Journal Article',
+  'Book Chapter',
+  'Conference Paper',
+  'Research Report',
+  'Monograph / Book',
+  'Working Paper',
+];
+
+const INITIAL_VISIBLE = 12;
 
 function CitationModal({
   publication,
@@ -99,9 +115,11 @@ function CitationModal({
           {publication.pages ? `, ${publication.pages}` : ''}
         </p>
 
-        <p className="mt-5 text-[15px] leading-relaxed text-ink-secondary">
-          {publication.summary}
-        </p>
+        {publication.summary && (
+          <p className="mt-5 text-[15px] leading-relaxed text-ink-secondary">
+            {publication.summary}
+          </p>
+        )}
 
         <div className="mt-6 pt-6 border-t border-hairline space-y-4">
           <div>
@@ -183,25 +201,57 @@ function CitationModal({
 
 export default function PublicationsSection() {
   const [topic, setTopic] = useState<'All' | PublicationTopic>('All');
+  const [pubType, setPubType] = useState<'All Types' | PublicationType>(
+    'All Types'
+  );
   const [query, setQuery] = useState('');
+  const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<Publication | null>(null);
   const [imgFailed, setImgFailed] = useState(false);
 
+  const journalCount = useMemo(
+    () => PUBLICATIONS.filter((p) => p.type === 'Journal Article').length,
+    []
+  );
+
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return PUBLICATIONS.filter((pub) => {
-      const matchesTopic = topic === 'All' || pub.topic === topic;
-      if (!matchesTopic) return false;
-      if (!normalized) return true;
-      return (
-        pub.title.toLowerCase().includes(normalized) ||
-        pub.authors.toLowerCase().includes(normalized) ||
-        pub.venue.toLowerCase().includes(normalized) ||
-        pub.summary.toLowerCase().includes(normalized) ||
-        pub.year.toLowerCase().includes(normalized)
-      );
+    return [...PUBLICATIONS]
+      .sort((a, b) => b.sortYear - a.sortYear)
+      .filter((pub) => {
+        const matchesTopic = topic === 'All' || pub.topic === topic;
+        const matchesType = pubType === 'All Types' || pub.type === pubType;
+        if (!matchesTopic || !matchesType) return false;
+        if (!normalized) return true;
+        return (
+          pub.title.toLowerCase().includes(normalized) ||
+          pub.authors.toLowerCase().includes(normalized) ||
+          pub.venue.toLowerCase().includes(normalized) ||
+          (pub.summary ?? '').toLowerCase().includes(normalized) ||
+          pub.year.toLowerCase().includes(normalized)
+        );
+      });
+  }, [topic, pubType, query]);
+
+  const isFiltered =
+    topic !== 'All' || pubType !== 'All Types' || query.trim().length > 0;
+
+  const visibleItems =
+    isFiltered || showAll ? filtered : filtered.slice(0, INITIAL_VISIBLE);
+
+  const handleDownloadBibtex = () => {
+    const blob = new Blob([ALL_BIBTEX_EXPORT], {
+      type: 'application/x-bibtex;charset=utf-8',
     });
-  }, [topic, query]);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'francisco-marco-serrano-publications.bib';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <section
@@ -213,16 +263,16 @@ export default function PublicationsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch pb-12 border-b border-hairline">
           <div className="lg:col-span-7 flex flex-col justify-end">
             <p className="text-xs font-medium text-ink-muted mb-2">
-              Google Scholar &amp; ORCID Indexed Work
+              Google Scholar &amp; ORCID Archive · 2000–2015
             </p>
             <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-ink">
-              Selected publications and research
+              Publications and research archive
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary max-w-2xl">
-              Peer-reviewed articles, European research reports, and applied
-              monographs across cultural economics, Data Envelopment Analysis,
-              and survey methodology. Select any entry to inspect its abstract
-              and copy APA or BibTeX citations.
+              {PUBLICATIONS.length} works imported from Google Scholar—including{' '}
+              {journalCount} journal articles, book chapters, conference papers,
+              European research reports, and applied monographs. Select any entry
+              to copy APA or BibTeX citations.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
               <a
@@ -246,6 +296,17 @@ export default function PublicationsSection() {
                 ORCID 0000-0003-1806-2624
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
+              <span className="text-hairline" aria-hidden="true">
+                |
+              </span>
+              <button
+                type="button"
+                onClick={handleDownloadBibtex}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-secondary hover:text-ink underline-offset-4 hover:underline cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Download all BibTeX
+              </button>
             </div>
           </div>
 
@@ -271,12 +332,12 @@ export default function PublicationsSection() {
           </div>
         </div>
 
-        {/* Interactive topic filter & search */}
-        <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        {/* Interactive topic filter, type selector, and search */}
+        <div className="mt-8 space-y-4">
           <div
             role="group"
             aria-label="Filter publications by topic"
-            className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0"
+            className="flex items-center gap-1.5 overflow-x-auto pb-1"
           >
             {TOPICS.map((item) => (
               <button
@@ -294,25 +355,51 @@ export default function PublicationsSection() {
             ))}
           </div>
 
-          <label className="relative block w-full md:w-64 shrink-0">
-            <span className="sr-only">Search publications</span>
-            <Search
-              aria-hidden="true"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted pointer-events-none"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search title, journal, year"
-              className="w-full pl-9 pr-3 py-2 text-sm bg-surface border border-hairline rounded-md text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
-            />
-          </label>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="inline-flex items-center gap-2 text-xs text-ink-muted">
+                <span>Format</span>
+                <select
+                  value={pubType}
+                  onChange={(e) =>
+                    setPubType(e.target.value as 'All Types' | PublicationType)
+                  }
+                  className="px-3 py-2 text-xs font-medium bg-surface border border-hairline rounded-md text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                >
+                  {TYPES.map((typeOption) => (
+                    <option key={typeOption} value={typeOption}>
+                      {typeOption}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <p className="font-mono-tabular text-xs text-ink-muted">
+                Showing {visibleItems.length} of {filtered.length}
+                {isFiltered ? ' matching' : ''} works
+              </p>
+            </div>
+
+            <label className="relative block w-full sm:w-64 shrink-0">
+              <span className="sr-only">Search publications</span>
+              <Search
+                aria-hidden="true"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted pointer-events-none"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search title, author, journal"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-surface border border-hairline rounded-md text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+              />
+            </label>
+          </div>
         </div>
 
         {/* Publication index */}
-        <div className="mt-8 divide-y divide-hairline border-t border-b border-hairline">
-          {filtered.length === 0 ? (
+        <div className="mt-6 divide-y divide-hairline border-t border-b border-hairline">
+          {visibleItems.length === 0 ? (
             <div className="py-12 text-center">
               <p className="text-sm text-ink-secondary">
                 No publications match your current filter.
@@ -321,6 +408,7 @@ export default function PublicationsSection() {
                 type="button"
                 onClick={() => {
                   setTopic('All');
+                  setPubType('All Types');
                   setQuery('');
                 }}
                 className="mt-3 text-xs font-medium text-accent hover:text-accent-hover underline underline-offset-4 cursor-pointer"
@@ -329,10 +417,10 @@ export default function PublicationsSection() {
               </button>
             </div>
           ) : (
-            filtered.map((pub) => (
+            visibleItems.map((pub) => (
               <article
                 key={pub.id}
-                className="py-6 group grid grid-cols-1 md:grid-cols-12 gap-4 items-start"
+                className="py-5 group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start"
               >
                 <div className="md:col-span-2 font-mono-tabular text-xs text-ink-muted pt-1">
                   {pub.year}
@@ -344,17 +432,21 @@ export default function PublicationsSection() {
                     onClick={() => setSelected(pub)}
                     className="text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                   >
-                    <h3 className="font-display text-xl font-medium tracking-tight text-ink group-hover:text-accent transition-colors">
+                    <h3 className="font-display text-lg md:text-xl font-medium tracking-tight text-ink group-hover:text-accent transition-colors">
                       {pub.title}
                     </h3>
                   </button>
 
-                  <p className="mt-1.5 text-sm text-ink-secondary">{pub.authors}</p>
+                  <p className="mt-1 text-sm text-ink-secondary">{pub.authors}</p>
 
                   <p className="mt-1 text-xs text-ink-muted">
                     <span className="italic">{pub.venue}</span>
                     {pub.volume ? ` · ${pub.volume}` : ''}
                     {pub.pages ? ` · ${pub.pages}` : ''}
+                    <span className="mx-1.5" aria-hidden="true">
+                      ·
+                    </span>
+                    {pub.type}
                     <span className="mx-1.5" aria-hidden="true">
                       ·
                     </span>
@@ -368,13 +460,28 @@ export default function PublicationsSection() {
                     onClick={() => setSelected(pub)}
                     className="text-xs font-medium text-ink-secondary hover:text-accent underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                   >
-                    Abstract &amp; cite
+                    Cite &amp; details
                   </button>
                 </div>
               </article>
             ))
           )}
         </div>
+
+        {/* Show all / collapse control */}
+        {!isFiltered && filtered.length > INITIAL_VISIBLE && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="px-5 py-2.5 text-sm font-medium text-ink bg-surface border border-hairline hover:border-ink/30 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {showAll
+                ? `Show recent ${INITIAL_VISIBLE} works`
+                : `Show all ${filtered.length} publications`}
+            </button>
+          </div>
+        )}
       </div>
 
       {selected && (

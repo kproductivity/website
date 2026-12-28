@@ -13,29 +13,6 @@ export interface TimelineEntry {
   context?: string;
 }
 
-export type PublicationTopic =
-  | 'Cultural Economics'
-  | 'Operational Research'
-  | 'Survey Methods'
-  | 'Productivity & Strategy';
-
-export interface Publication {
-  id: string;
-  title: string;
-  authors: string;
-  year: string;
-  venue: string;
-  volume?: string;
-  pages?: string;
-  topic: PublicationTopic;
-  type: 'Journal Article' | 'Research Report' | 'Working Paper / Monograph';
-  summary: string;
-  apaCitation: string;
-  bibtex: string;
-  linkLabel: string;
-  linkUrl: string;
-}
-
 export interface Achievement {
   index: string;
   title: string;
@@ -99,9 +76,9 @@ export const PROFILE = {
       context: 'EPAM, PayPal, Essence, BJSS, IHS Markit, GSM',
     },
     {
-      value: '7 works',
-      label: 'Selected publications listed',
-      context: 'Peer-reviewed journals & EU research',
+      value: '37 works',
+      label: 'Scholar publications archived',
+      context: '2000–2015 · 14 journal articles & reports',
     },
     {
       value: 'London, UK',
@@ -271,182 +248,6 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
   },
 ];
 
-export const PUBLICATIONS: Publication[] = [
-  {
-    id: 'creative-industries-causality',
-    title: 'Economic development and the creative industries: a tale of causality',
-    authors: 'Marco-Serrano, F., Rausell-Köster, P., & Abeledo-Sanchis, R.',
-    year: '2014',
-    venue: 'Creative Industries Journal',
-    volume: 'Vol. 7, Issue 2',
-    pages: 'pp. 81–91',
-    topic: 'Cultural Economics',
-    type: 'Journal Article',
-    summary:
-      'Builds an empirical framework using European regional data to test the bidirectional causality and feedback loops between regional GDP per capita and employment intensity in cultural and creative sectors.',
-    apaCitation:
-      'Marco-Serrano, F., Rausell-Köster, P., & Abeledo-Sanchis, R. (2014). Economic development and the creative industries: a tale of causality. Creative Industries Journal, 7(2), 81–91.',
-    bibtex: `@article{marco2014creative,
-  title={Economic development and the creative industries: a tale of causality},
-  author={Marco-Serrano, Francisco and Rausell-K{\\"o}ster, Pau and Abeledo-Sanchis, Ra{\\'u}l},
-  journal={Creative Industries Journal},
-  volume={7},
-  number={2},
-  pages={81--91},
-  year={2014}
-}`,
-    linkLabel: 'View on Google Scholar',
-    linkUrl:
-      'https://scholar.google.com/scholar?q=%22Economic+development+and+the+creative+industries%3A+a+tale+of+causality%22',
-  },
-  {
-    id: 'sostenuto-culture-innovation',
-    title: 'Culture as a factor of economic and social innovation',
-    authors: 'Rausell-Köster, P., Marco-Serrano, F., Abeledo-Sanchis, R., et al.',
-    year: '2012',
-    venue: 'EU SOSTENUTO Project · Econcult, Universitat de València',
-    topic: 'Cultural Economics',
-    type: 'Research Report',
-    summary:
-      'Institutional research report produced within the European Union SOSTENUTO programme investigating how cultural dynamics foster socio-economic innovation and regional welfare.',
-    apaCitation:
-      'Rausell-Köster, P., Marco-Serrano, F., Abeledo-Sanchis, R., et al. (2012). Culture as a factor of economic and social innovation. SOSTENUTO Project, Econcult, Universitat de València.',
-    bibtex: `@techreport{sostenuto2012culture,
-  title={Culture as a factor of economic and social innovation},
-  author={Rausell-K{\\"o}ster, Pau and Marco-Serrano, Francisco and Abeledo-Sanchis, Ra{\\'u}l},
-  institution={Econcult, Universitat de València (EU SOSTENUTO Project)},
-  year={2012}
-}`,
-    linkLabel: 'Search on Google Scholar',
-    linkUrl:
-      'https://scholar.google.com/scholar?q=%22Culture+as+a+factor+of+economic+and+social+innovation%22+SOSTENUTO',
-  },
-  {
-    id: 'encuestas-electorales-online',
-    title: 'Encuestas electorales online: nuevos retos, viejos problemas',
-    authors: 'Pavía Miralles, J. M., Rausell-Köster, P., Marco-Serrano, F., & Coll Serrano, V.',
-    year: '2011',
-    venue: 'REIS: Revista Española de Investigaciones Sociológicas',
-    volume: 'No. 135 (Jul–Sep 2011)',
-    pages: 'pp. 107–122',
-    topic: 'Survey Methods',
-    type: 'Journal Article',
-    summary:
-      'Examines methodological challenges, non-response bias, and calibration/post-stratification techniques using Spain’s first scientific online electoral poll (2010 University of Valencia chancellor elections).',
-    apaCitation:
-      'Pavía Miralles, J. M., Rausell-Köster, P., Marco-Serrano, F., & Coll Serrano, V. (2011). Encuestas electorales online: nuevos retos, viejos problemas. REIS: Revista Española de Investigaciones Sociológicas, 135, 107–122.',
-    bibtex: `@article{pavia2011encuestas,
-  title={Encuestas electorales online: nuevos retos, viejos problemas},
-  author={Pav{\\'i}a Miralles, Jos{\\'e} Manuel and Rausell-K{\\"o}ster, Pau and Marco-Serrano, Francisco and Coll Serrano, Vicente},
-  journal={REIS: Revista Espa{\\~n}ola de Investigaciones Sociol{\\'o}gicas},
-  number={135},
-  pages={107--122},
-  year={2011}
-}`,
-    linkLabel: 'View on Google Scholar',
-    linkUrl:
-      'https://scholar.google.com/scholar?q=%22Encuestas+electorales+online%3A+nuevos+retos%2C+viejos+problemas%22',
-  },
-  {
-    id: 'performing-arts-efficiency',
-    title:
-      'Monitoring managerial efficiency in the performing arts: A regional theatres network perspective',
-    authors: 'Marco-Serrano, F.',
-    year: '2006',
-    venue: 'Annals of Operations Research',
-    volume: 'Vol. 145, Issue 1',
-    pages: 'pp. 167–181',
-    topic: 'Operational Research',
-    type: 'Journal Article',
-    summary:
-      'Applies Data Envelopment Analysis (DEA) frameworks to evaluate technical and managerial efficiency over time within the regional theatre network Circuït Teatral Valencià.',
-    apaCitation:
-      'Marco-Serrano, F. (2006). Monitoring managerial efficiency in the performing arts: A regional theatres network perspective. Annals of Operations Research, 145(1), 167–181.',
-    bibtex: `@article{marco2006monitoring,
-  title={Monitoring managerial efficiency in the performing arts: A regional theatres network perspective},
-  author={Marco-Serrano, Francisco},
-  journal={Annals of Operations Research},
-  volume={145},
-  number={1},
-  pages={167--181},
-  year={2006}
-}`,
-    linkLabel: 'View on Google Scholar',
-    linkUrl:
-      'https://scholar.google.com/scholar?q=%22Monitoring+managerial+efficiency+in+the+performing+arts%22',
-  },
-  {
-    id: 'authors-rights-pca-mdea',
-    title:
-      "Analysis of the authors' rights collection frontier using PCA-MDEA: an application to the Valencia region",
-    authors: 'Marco-Serrano, F., Rausell-Köster, P., & Carrasco-Arroyo, S.',
-    year: '2002',
-    venue: 'Pesquisa Operacional',
-    volume: 'Vol. 22, No. 2',
-    pages: 'pp. 147–164',
-    topic: 'Operational Research',
-    type: 'Journal Article',
-    summary:
-      "Integrates Principal Component Analysis with multidimensional Data Envelopment Analysis (PCA-MDEA) to model the collection efficiency frontier for authors' rights across the Valencia region.",
-    apaCitation:
-      "Marco-Serrano, F., Rausell-Köster, P., & Carrasco-Arroyo, S. (2002). Analysis of the authors' rights collection frontier using PCA-MDEA: an application to the Valencia region. Pesquisa Operacional, 22(2), 147–164.",
-    bibtex: `@article{marco2002analysis,
-  title={Analysis of the authors' rights collection frontier using PCA-MDEA: an application to the Valencia region},
-  author={Marco-Serrano, Francisco and Rausell-K{\\"o}ster, Pau and Carrasco-Arroyo, Salvador},
-  journal={Pesquisa Operacional},
-  volume={22},
-  number={2},
-  pages={147--164},
-  year={2002}
-}`,
-    linkLabel: 'View on Google Scholar',
-    linkUrl:
-      'https://scholar.google.com/scholar?q=%22Analysis+of+the+authors%27+rights+collection+frontier+using+PCA-MDEA%22',
-  },
-  {
-    id: 'ceramic-tiles-dea',
-    title:
-      'Strategic Efficiency. An Example using Data Envelopment Analysis in the Spanish Ceramic Tiles Industry',
-    authors: 'Marco-Serrano, F.',
-    year: 'Working Paper',
-    venue: 'Applied Efficiency & Industrial Economics',
-    topic: 'Productivity & Strategy',
-    type: 'Working Paper / Monograph',
-    summary:
-      'Applies non-parametric frontier techniques (DEA) to assess strategic efficiency, productivity, and shareholder value creation across firms in the Spanish ceramic tiles manufacturing cluster.',
-    apaCitation:
-      'Marco-Serrano, F. Strategic Efficiency. An Example using Data Envelopment Analysis in the Spanish Ceramic Tiles Industry.',
-    bibtex: `@unpublished{marco_ceramic_dea,
-  title={Strategic Efficiency. An Example using Data Envelopment Analysis in the Spanish Ceramic Tiles Industry},
-  author={Marco-Serrano, Francisco}
-}`,
-    linkLabel: 'Search on ResearchGate',
-    linkUrl:
-      'https://www.researchgate.net/search/publication?q=Strategic+Efficiency+Spanish+Ceramic+Tiles+Industry+Marco-Serrano',
-  },
-  {
-    id: 'procurement-efficiency',
-    title:
-      'Análisis conceptual de la eficiencia del proceso de aprovisionamiento: propuesta para una herramienta de monitorización gerencial',
-    authors: 'Marco-Serrano, F.',
-    year: 'Monograph',
-    venue: 'Operations & Management Control',
-    topic: 'Productivity & Strategy',
-    type: 'Working Paper / Monograph',
-    summary:
-      'Proposes a conceptual framework and management monitoring tool for evaluating procurement process efficiency and total cost of ownership.',
-    apaCitation:
-      'Marco-Serrano, F. Análisis conceptual de la eficiencia del proceso de aprovisionamiento: propuesta para una herramienta de monitorización gerencial.',
-    bibtex: `@unpublished{marco_aprovisionamiento,
-  title={An{\\'a}lisis conceptual de la eficiencia del proceso de aprovisionamiento: propuesta para una herramienta de monitorizaci{\\'o}n gerencial},
-  author={Marco-Serrano, Francisco}
-}`,
-    linkLabel: 'Search on ResearchGate',
-    linkUrl:
-      'https://www.researchgate.net/search/publication?q=eficiencia+proceso+aprovisionamiento+Marco-Serrano',
-  },
-];
-
 export const ACHIEVEMENTS: Achievement[] = [
   {
     index: '01.',
@@ -462,7 +263,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     category: 'Research Impact',
     detail:
       'Published empirical studies across operational research, cultural economics, and survey methodology, with verified academic identity on ORCID and Google Scholar.',
-    evidence: 'ORCID 0000-0003-1806-2624 · 4 peer-reviewed journals',
+    evidence: 'ORCID 0000-0003-1806-2624 · 37 archived works (2000–2015)',
   },
   {
     index: '03.',

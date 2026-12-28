@@ -17,9 +17,7 @@ npm run build
 
 ## Editing Content
 
-All bio details, timeline entries, achievements, publications (with APA and BibTeX citations), and writing links live in a single file:
-
-- `src/data/profile.ts`
+All bio details, timeline entries, achievements, and writing links live in `src/data/profile.ts`, and the full Google Scholar publication bibliography (with APA and BibTeX citations) lives in `src/data/publications.ts`.
 
 Review and update any dates, direct LinkedIn slug, direct Google Scholar profile URL (`?user=...`), or additional publications there before publishing.
 
