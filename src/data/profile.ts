@@ -71,9 +71,9 @@ export const PROFILE = {
       context: 'Since 1999 across Spain & UK',
     },
     {
-      value: '6 roles',
+      value: '7 roles',
       label: 'Senior industry & academic leadership',
-      context: 'EPAM, PayPal, Essence, BJSS, IHS Markit, GSM',
+      context: 'EPAM (×2), PayPal, Essence, BJSS, IHS Markit, GSM',
     },
     {
       value: '37 works',
@@ -90,21 +90,19 @@ export const PROFILE = {
 
 export const TIMELINE_ENTRIES: TimelineEntry[] = [
   {
-    id: 'epam',
+    id: 'epam-principal',
     track: 'professional',
     role: 'Principal, Data Analytics Consulting',
     organization: 'EPAM Systems',
     location: 'London, UK',
-    period: 'Nov 2019 – Present',
-    sortYear: 2026,
-    context: 'Previously Senior Manager · Data Science & AI Advisory',
+    period: 'Jul 2026 – Present',
+    sortYear: 2026.7,
+    context: 'Data Science & AI Advisory',
     summary:
-      'Leading data science advisory services, commercial collateral development, and multi-disciplinary data product teams delivering operational and tactical analytics solutions.',
+      'Returned to EPAM Systems in a Principal consulting role focused on enterprise data analytics advisory, AI solution strategy, and technical client engagements.',
     highlights: [
-      'Progressed from Senior Manager to Principal within EPAM Systems Data Analytics Consulting.',
-      'Directs client advisory engagements linking enterprise strategy to statistical modelling, machine learning, and data product delivery.',
-      'Co-authored EPAM Systems thought leadership on artificial intelligence, Media Mix Modeling (MMM), and data-driven marketing effectiveness.',
-      'Supports pre-sales scoping and solution architecture across global enterprise accounts.',
+      'Advises enterprise clients on linking business strategy to statistical modelling, AI, and data product design.',
+      'Supports pre-sales scoping and solution architecture across enterprise accounts.',
     ],
   },
   {
@@ -113,12 +111,28 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     role: 'Head of EMEA Merchant Analytics',
     organization: 'PayPal',
     location: 'London, UK',
-    period: 'Dates TBC',
-    sortYear: 2020.5,
+    period: 'Apr 2025 – Jun 2026',
+    sortYear: 2025.5,
     context: 'Payments & Merchant Analytics',
     summary:
       'Led merchant analytics across the EMEA region, aligning data science and analytical strategy with commercial priorities for PayPal’s merchant business.',
     highlights: [],
+  },
+  {
+    id: 'epam-senior-manager',
+    track: 'professional',
+    role: 'Senior Manager, Data Analytics Consulting',
+    organization: 'EPAM Systems',
+    location: 'London, UK',
+    period: 'Nov 2019 – Mar 2025',
+    sortYear: 2025.1,
+    context: 'Data Science & AI Advisory',
+    summary:
+      'Provided data science advisory services, commercial collateral development, and analytics consulting across operational and tactical client solutions.',
+    highlights: [
+      'Contributed to consulting delivery spanning data science, machine learning, and applied analytics programmes.',
+      'Co-authored EPAM Systems thought leadership on artificial intelligence, Media Mix Modeling (MMM), and data-driven marketing effectiveness.',
+    ],
   },
   {
     id: 'essence',
@@ -251,10 +265,10 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
 export const ACHIEVEMENTS: Achievement[] = [
   {
     index: '01.',
-    title: 'Multi-sector Data & AI Consulting Leadership',
-    category: 'Industry Leadership',
+    title: 'Multi-sector Data & AI Consulting',
+    category: 'Industry Advisory',
     detail:
-      'Built and guided data science and analytics teams across consulting, media, and financial intelligence—translating strategic questions into production analytical products.',
+      'Advised organisations and delivered quantitative analytics solutions across consulting, payments, media, and financial intelligence—translating strategic questions into practical analytical products.',
     evidence: 'EPAM Systems · PayPal · Essence Global · BJSS · IHS Markit',
   },
   {

@@ -65,3 +65,37 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@media print {
+  header,
+  footer,
+  [role="dialog"],
+  [role="group"],
+  input[type="search"],
+  button {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #14181f !important;
+    font-size: 11pt;
+  }
+
+  section {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+    break-inside: avoid;
+  }
+
+  article {
+    break-inside: avoid;
+  }
+
+  a {
+    color: #14181f !important;
+    text-decoration: none !important;
+  }
+}
+

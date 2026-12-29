@@ -432,7 +432,16 @@ export default function PublicationsSection() {
                     onClick={() => setSelected(pub)}
                     className="text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                   >
-                    <h3 className="font-display text-lg md:text-xl font-medium tracking-tight text-ink group-hover:text-accent transition-colors">
+                    <h3
+                      lang={
+                        /[áéíóúñàè]|(\b(las|los|el|del|una|como|sector|análisis|eficiencia|cultura|encuestas)\b)/i.test(
+                          pub.title
+                        )
+                          ? 'es'
+                          : 'en'
+                      }
+                      className="font-display text-lg md:text-xl font-medium tracking-tight text-ink group-hover:text-accent transition-colors"
+                    >
                       {pub.title}
                     </h3>
                   </button>

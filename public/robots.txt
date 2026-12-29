@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kproductivity.com/sitemap.xml

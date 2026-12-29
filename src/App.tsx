@@ -312,6 +312,13 @@ export default function App() {
             </a>
             <button
               type="button"
+              onClick={() => window.print()}
+              className="hover:text-ink transition-colors cursor-pointer"
+            >
+              Print CV
+            </button>
+            <button
+              type="button"
               onClick={() => setContactOpen(true)}
               className="font-medium text-accent hover:text-accent-hover cursor-pointer"
             >
