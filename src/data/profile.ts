@@ -30,6 +30,14 @@ export interface WritingItem {
   url: string;
 }
 
+export interface SocialTile {
+  id: 'linkedin' | 'x' | 'youtube' | 'github';
+  platform: string;
+  handle: string;
+  description: string;
+  url: string;
+}
+
 export const PROFILE = {
   name: 'Francisco Marco-Serrano',
   shortName: 'Francisco Marco-Serrano',
@@ -38,7 +46,7 @@ export const PROFILE = {
   email: 'Francis.Marco@gmail.com',
   headline: 'Bridging economics, research, and enterprise analytics.',
   lead:
-    'Principal in Data Analytics Consulting at EPAM Systems, economist, and published researcher. Over twenty-five years translating quantitative rigour—from Data Envelopment Analysis and cultural economics to AI and Media Mix Modeling—into measurable organisational outcomes.',
+    'Principal in Data Analytics Consulting at EPAM Systems, economist, and published researcher. Over twenty-five years translating quantitative rigour—from econometrics and operational research to applied AI and commercial analytics—into measurable organisational outcomes.',
   bioExtended:
     'Trained as an economist at the Universitat de València and affiliated in research with the Universitat Oberta de Catalunya (UOC) and Econcult, I have led data science and analytics teams across consulting, payments, media, financial information, and higher education. My work connects statistical foundations with commercial clarity—operating as an analytics translator between executive decision-makers and engineering teams.',
   orcid: '0000-0003-1806-2624',
@@ -83,7 +91,7 @@ export const PROFILE = {
     {
       value: 'London, UK',
       label: 'Current base',
-      context: 'Data strategy, MMM & advisory',
+      context: 'Data strategy, AI & analytics advisory',
     },
   ],
 };
@@ -131,7 +139,7 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
       'Provided data science advisory services, commercial collateral development, and analytics consulting across operational and tactical client solutions.',
     highlights: [
       'Contributed to consulting delivery spanning data science, machine learning, and applied analytics programmes.',
-      'Co-authored EPAM Systems thought leadership on artificial intelligence, Media Mix Modeling (MMM), and data-driven marketing effectiveness.',
+      'Co-authored EPAM Systems thought leadership on artificial intelligence, quantitative measurement, and applied analytics.',
     ],
   },
   {
@@ -289,10 +297,10 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
   {
     index: '04.',
-    title: 'AI & Media Mix Modeling Thought Leadership',
+    title: 'Applied AI & Analytics Thought Leadership',
     category: 'Published Commentary',
     detail:
-      'Co-authored enterprise guidance on AI integration in Media Mix Modeling and published accessible writing on social media ROI, economics, and behavioural science.',
+      'Co-authored enterprise commentary on applied AI, quantitative measurement, and data-driven decision-making alongside popular writing on economics and behavioural science.',
     evidence: 'EPAM Systems · MasScience · Digital Strategy Guides',
   },
   {
@@ -316,11 +324,11 @@ export const ACHIEVEMENTS: Achievement[] = [
 export const WRITING_AND_COMMENTARY: WritingItem[] = [
   {
     id: 'epam-mmm',
-    name: 'AI & Media Mix Modeling Thought Leadership',
+    name: 'Applied AI & Analytics Thought Leadership',
     kind: 'Thought Leadership',
     platform: 'EPAM Systems',
     description:
-      'Co-authored industry articles examining how artificial intelligence augments Media Mix Modeling (MMM), marketing measurement, and budget planning.',
+      'Co-authored industry articles on how artificial intelligence, econometric methods, and modern measurement frameworks (including Media Mix Modeling) inform commercial decision-making.',
     url: 'https://www.epam.com/insights',
   },
   {
@@ -340,5 +348,36 @@ export const WRITING_AND_COMMENTARY: WritingItem[] = [
     description:
       'Practical guide outlining measurement frameworks for attributing business value and economic return to digital and social media activity.',
     url: 'https://www.slideshare.net/',
+  },
+];
+
+export const SOCIAL_TILES: SocialTile[] = [
+  {
+    id: 'linkedin',
+    platform: 'LinkedIn',
+    handle: 'linkedin.com/in/kproductivity',
+    description: 'Full career history, consulting work, and professional network.',
+    url: 'https://www.linkedin.com/in/kproductivity',
+  },
+  {
+    id: 'x',
+    platform: 'X.com',
+    handle: '@kproductivity',
+    description: 'Notes on applied economics, AI, analytics, and research.',
+    url: 'https://x.com/kproductivity',
+  },
+  {
+    id: 'youtube',
+    platform: 'YouTube',
+    handle: '@franciscomarcoserrano',
+    description: 'Tutorials on statistics, Excel modelling, economics, and reviews.',
+    url: 'https://youtube.com/@franciscomarcoserrano',
+  },
+  {
+    id: 'github',
+    platform: 'GitHub',
+    handle: 'github.com/kproductivity',
+    description: 'Archived repositories and the source code for this website.',
+    url: 'https://github.com/kproductivity',
   },
 ];

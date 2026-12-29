@@ -68,8 +68,8 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
 
         <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
           Based in {PROFILE.location}. Available for conversations on data
-          analytics strategy, Media Mix Modeling, applied econometrics, and
-          academic collaboration.
+          analytics strategy, AI adoption, applied econometrics, and academic
+          collaboration.
         </p>
 
         <div className="mt-5 p-4 bg-canvas border border-hairline rounded-lg flex flex-wrap items-center justify-between gap-3">
