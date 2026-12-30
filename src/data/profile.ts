@@ -38,6 +38,26 @@ export interface SocialTile {
   url: string;
 }
 
+export interface ExpertiseItem {
+  title: string;
+  context: string;
+}
+
+export interface ExpertiseGroup {
+  id: 'sectors' | 'skills' | 'domains';
+  index: string;
+  label: string;
+  heading: string;
+  description: string;
+  items: ExpertiseItem[];
+}
+
+export interface EngagementMode {
+  label: string;
+  description: string;
+  examples: string;
+}
+
 export const PROFILE = {
   name: 'Francisco Marco-Serrano',
   shortName: 'Francisco Marco-Serrano',
@@ -381,3 +401,154 @@ export const SOCIAL_TILES: SocialTile[] = [
     url: 'https://github.com/kproductivity',
   },
 ];
+
+export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
+  {
+    id: 'sectors',
+    index: '01',
+    label: 'Sectors',
+    heading: 'Industries served',
+    description:
+      'Cross-sector exposure across commercial enterprises, regulated industries, public policy, and higher education.',
+    items: [
+      {
+        title: 'Payments & Financial Services',
+        context: 'PayPal · BJSS (Banking) · IHS Markit',
+      },
+      {
+        title: 'Enterprise Technology & Consulting',
+        context: 'EPAM Systems · BJSS Ltd',
+      },
+      {
+        title: 'Media, Advertising & Marketing',
+        context: 'Essence Global · Digital strategy guides',
+      },
+      {
+        title: 'Retail & Commercial Markets',
+        context: 'BJSS Ltd · PayPal Merchant Analytics',
+      },
+      {
+        title: 'Utilities & Regulated Sectors',
+        context: 'BJSS Ltd · Proof-of-concept delivery',
+      },
+      {
+        title: 'Higher Education & Research',
+        context: 'GSM London · UOC · Universitat de València',
+      },
+      {
+        title: 'Public Sector & Policy',
+        context: 'UK Public Sector · EU SOSTENUTO framework',
+      },
+      {
+        title: 'Cultural & Creative Industries',
+        context: 'Econcult · Performing arts & regional policy',
+      },
+    ],
+  },
+  {
+    id: 'skills',
+    index: '02',
+    label: 'Skills & Methods',
+    heading: 'Quantitative toolkit',
+    description:
+      'Breadth from classical econometrics and operational research to applied AI, experimentation, and executive translation.',
+    items: [
+      {
+        title: 'Econometrics & Causal Inference',
+        context: 'Empirical modelling, causality & impact evaluation',
+      },
+      {
+        title: 'Machine Learning & Predictive Modelling',
+        context: 'Reproducible pipelines on commercial datasets',
+      },
+      {
+        title: 'Applied AI & Solution Strategy',
+        context: 'Use-case framing, advisory & architecture',
+      },
+      {
+        title: 'Operational Research & Efficiency (DEA)',
+        context: 'Productivity frontiers, DEA & PCA-MDEA',
+      },
+      {
+        title: 'Statistics & Survey Methodology',
+        context: 'Sampling design, online panels & calibration',
+      },
+      {
+        title: 'Experimentation & Measurement',
+        context: 'Budget impact, attribution & ROI frameworks',
+      },
+      {
+        title: 'Data Strategy & Analytics Translation',
+        context: 'Bridging executive goals & engineering teams',
+      },
+      {
+        title: 'Teaching, Governance & Communication',
+        context: 'Statistics, programming & academic KPI reporting',
+      },
+    ],
+  },
+  {
+    id: 'domains',
+    index: '03',
+    label: 'Business Domains',
+    heading: 'Problems addressed',
+    description:
+      'Applied problem areas where statistical rigour directly supports commercial decisions, products, and policy.',
+    items: [
+      {
+        title: 'Merchant & Commercial Analytics',
+        context: 'EMEA merchant performance & commercial priorities',
+      },
+      {
+        title: 'Enterprise Data & AI Transformation',
+        context: 'Pre-sales scoping & client analytics roadmaps',
+      },
+      {
+        title: 'Financial & Market Intelligence',
+        context: 'Quantitative data products & forecasting',
+      },
+      {
+        title: 'Marketing Effectiveness & Media ROI',
+        context: 'Campaign monitoring & spend allocation',
+      },
+      {
+        title: 'Productivity & Operational Efficiency',
+        context: 'Benchmarking, cost structure & resource allocation',
+      },
+      {
+        title: 'Digital Behaviour & Social Opinion',
+        context: 'Audience analysis, web & electoral surveys',
+      },
+      {
+        title: 'Regional Development & Innovation',
+        context: 'Creative economy & socioeconomic impact studies',
+      },
+      {
+        title: 'Academic Programme Leadership',
+        context: 'Validation, student metrics & curriculum design',
+      },
+    ],
+  },
+];
+
+export const ENGAGEMENT_MODES: EngagementMode[] = [
+  {
+    label: 'Consulting & Advisory',
+    description:
+      'Pre-sales scoping, AI and analytics strategy, commercial collateral, and solution framing for enterprise clients.',
+    examples: 'EPAM Systems · BJSS Ltd',
+  },
+  {
+    label: 'In-House Analytics & Leadership',
+    description:
+      'Leading analytics and data science teams, building predictive data products, and aligning insights with commercial priorities.',
+    examples: 'PayPal · Essence Global · IHS Markit',
+  },
+  {
+    label: 'Academic & Policy Research',
+    description:
+      'Peer-reviewed empirical research, university teaching and programme governance, and European innovation projects.',
+    examples: 'GSM London · UOC · Econcult (UV)',
+  },
+];
+

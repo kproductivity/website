@@ -8,6 +8,7 @@ interface HeaderProps {
 
 const NAV_ITEMS = [
   { label: 'About', href: '#about' },
+  { label: 'Expertise', href: '#expertise' },
   { label: 'Timeline', href: '#timeline' },
   { label: 'Achievements', href: '#achievements' },
   { label: 'Publications', href: '#publications' },
@@ -19,7 +20,7 @@ export default function Header({ onOpenContact }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-ink-canvas/95 backdrop-blur-md border-b border-ink-border">
-      <div className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-6 lg:gap-8">
         {/* Zone 1: Single-element brand wordmark */}
         <a
           href="#top"
@@ -28,10 +29,10 @@ export default function Header({ onOpenContact }: HeaderProps) {
           {PROFILE.shortName}
         </a>
 
-        {/* Zone 2: 5 concise single-line text nav links */}
+        {/* Zone 2: 6 concise single-line text nav links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-6 text-sm font-medium text-ink-secondary"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-ink-secondary"
         >
           {NAV_ITEMS.map((item) => (
             <a
@@ -49,7 +50,7 @@ export default function Header({ onOpenContact }: HeaderProps) {
           <button
             type="button"
             onClick={onOpenContact}
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-ink-text bg-oxblood-btn hover:bg-oxblood-btn-hover rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark focus-visible:ring-offset-2 focus-visible:ring-offset-ink-canvas"
+            className="hidden lg:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-ink-text bg-oxblood-btn hover:bg-oxblood-btn-hover rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark focus-visible:ring-offset-2 focus-visible:ring-offset-ink-canvas"
           >
             Contact
           </button>
@@ -59,7 +60,7 @@ export default function Header({ onOpenContact }: HeaderProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm text-ink-text hover:bg-ink-surface transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm text-ink-text hover:bg-ink-surface transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -68,7 +69,7 @@ export default function Header({ onOpenContact }: HeaderProps) {
 
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-ink-border bg-ink-surface">
+        <div className="lg:hidden border-t border-ink-border bg-ink-surface">
           <nav aria-label="Mobile navigation" className="px-6 py-4 flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <a

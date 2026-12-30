@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowUpRight, Landmark } from 'lucide-react';
 import Header from './components/Header';
+import ExpertiseSection from './components/ExpertiseSection';
 import TimelineSection from './components/TimelineSection';
 import PublicationsSection from './components/PublicationsSection';
 import ContactModal from './components/ContactModal';
@@ -238,10 +239,13 @@ export default function App() {
           </div>
         </section>
 
-        {/* Band 3: Dual-track interactive timeline — Bright Paper */}
+        {/* Band 3: Sectors, Skills & Business Domains — Dark Ink-Slate */}
+        <ExpertiseSection />
+
+        {/* Band 4: Dual-track interactive timeline — Bright Paper */}
         <TimelineSection />
 
-        {/* Band 4: Achievements & Accomplishments — Full-Bleed Dark Ink-Slate */}
+        {/* Band 5: Achievements & Accomplishments — Full-Bleed Dark Ink-Slate */}
         <section
           id="achievements"
           className="dark-band py-20 md:py-24 bg-ink-canvas text-ink-text border-t border-b border-ink-border scroll-mt-16"
@@ -434,6 +438,9 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink-secondary">
             <a href="#about" className="hover:text-ink-text transition-colors">
               About
+            </a>
+            <a href="#expertise" className="hover:text-ink-text transition-colors">
+              Expertise
             </a>
             <a href="#timeline" className="hover:text-ink-text transition-colors">
               Timeline
