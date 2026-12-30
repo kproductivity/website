@@ -13,23 +13,23 @@ function TimelineItem({ entry }: { entry: TimelineEntry }) {
       {/* Hairline vertical timeline stem */}
       <span
         aria-hidden="true"
-        className="absolute left-[5px] top-2 bottom-0 w-px bg-hairline group-last:hidden"
+        className="absolute left-[5px] top-2 bottom-0 w-px bg-paper-rule group-last:hidden"
       />
       {/* Timeline axis marker */}
       <span
         aria-hidden="true"
         className={`absolute left-0 top-[7px] w-[11px] h-[11px] rounded-full border ${
           entry.track === 'professional'
-            ? 'bg-accent border-accent'
-            : 'bg-surface border-ink'
+            ? 'bg-oxblood border-oxblood'
+            : 'bg-paper-bright border-paper-ink'
         }`}
       />
 
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <p className="font-mono-tabular text-xs font-medium text-ink-muted">
+        <p className="font-mono-tabular text-xs font-medium text-paper-muted">
           {entry.period}
         </p>
-        <p className="text-xs text-ink-muted">
+        <p className="text-xs text-paper-muted">
           {entry.track === 'professional' ? 'Professional' : 'Academic & Research'}
           <span className="mx-1.5" aria-hidden="true">
             ·
@@ -38,23 +38,23 @@ function TimelineItem({ entry }: { entry: TimelineEntry }) {
         </p>
       </div>
 
-      <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-ink">
+      <h3 className="mt-1.5 font-display text-xl font-medium tracking-tight text-paper-ink">
         {entry.role}
       </h3>
 
-      <p className="mt-0.5 text-sm font-medium text-accent">
+      <p className="mt-0.5 text-sm font-medium text-oxblood">
         {entry.organization}
         {entry.context && (
           <>
-            <span className="mx-2 text-ink-muted font-normal" aria-hidden="true">
+            <span className="mx-2 text-paper-muted font-normal" aria-hidden="true">
               /
             </span>
-            <span className="text-ink-secondary font-normal">{entry.context}</span>
+            <span className="text-paper-secondary font-normal">{entry.context}</span>
           </>
         )}
       </p>
 
-      <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary max-w-2xl">
+      <p className="mt-3 text-[15px] leading-relaxed text-paper-secondary max-w-2xl">
         {entry.summary}
       </p>
 
@@ -63,18 +63,18 @@ function TimelineItem({ entry }: { entry: TimelineEntry }) {
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
-            className="text-xs font-medium text-ink-muted hover:text-ink underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+            className="text-xs font-medium text-paper-muted hover:text-oxblood underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood rounded-sm"
           >
             {expanded ? 'Hide key responsibilities' : 'Show key responsibilities'}
           </button>
 
           {expanded && (
-            <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-ink-secondary">
+            <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-paper-secondary">
               {entry.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="mt-2 w-1 h-1 rounded-full bg-ink-muted shrink-0"
+                    className="mt-2 w-1 h-1 rounded-full bg-oxblood shrink-0"
                   />
                   <span>{item}</span>
                 </li>
@@ -117,20 +117,21 @@ export default function TimelineSection() {
   return (
     <section
       id="timeline"
-      className="py-20 md:py-24 border-b border-hairline scroll-mt-16"
+      className="py-20 md:py-24 bg-paper-bright text-paper-ink scroll-mt-16"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-hairline">
+        <div className="border-t-2 border-paper-ink pt-8 pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-paper-rule">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-ink-muted mb-2">
+            <p className="font-mono-tabular text-xs font-medium text-oxblood mb-2">
               Career &amp; Scholarship
             </p>
-            <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-ink">
+            <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-paper-ink">
               Professional and academic timeline
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
-              Two parallel threads—enterprise data analytics leadership in London and
-              empirical economics research spanning Spain and the UK.
+            <p className="mt-3 text-[15px] leading-relaxed text-paper-secondary">
+              Two parallel threads—analytics consulting and payments leadership
+              in London alongside empirical economics research spanning Spain
+              and the UK.
             </p>
           </div>
 
@@ -139,7 +140,7 @@ export default function TimelineSection() {
             <div
               role="group"
               aria-label="Filter timeline track"
-              className="inline-flex items-center p-1 bg-surface border border-hairline rounded-lg"
+              className="inline-flex items-center p-1 bg-paper border border-paper-rule rounded-sm"
             >
               {(
                 [
@@ -152,10 +153,10 @@ export default function TimelineSection() {
                   key={tab.id}
                   type="button"
                   onClick={() => setFilter(tab.id)}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`px-3.5 py-2 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood ${
                     filter === tab.id
-                      ? 'bg-accent text-white'
-                      : 'text-ink-secondary hover:text-ink'
+                      ? 'bg-oxblood-btn text-ink-text'
+                      : 'text-paper-secondary hover:text-paper-ink'
                   }`}
                 >
                   {tab.label}
@@ -167,15 +168,15 @@ export default function TimelineSection() {
               <div
                 role="group"
                 aria-label="Timeline layout"
-                className="hidden lg:inline-flex items-center p-1 bg-surface border border-hairline rounded-lg"
+                className="hidden lg:inline-flex items-center p-1 bg-paper border border-paper-rule rounded-sm"
               >
                 <button
                   type="button"
                   onClick={() => setLayout('split')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood ${
                     layout === 'split'
-                      ? 'bg-canvas text-ink'
-                      : 'text-ink-muted hover:text-ink'
+                      ? 'bg-paper-bright text-paper-ink border border-paper-rule'
+                      : 'text-paper-muted hover:text-paper-ink border border-transparent'
                   }`}
                 >
                   <Columns2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -184,10 +185,10 @@ export default function TimelineSection() {
                 <button
                   type="button"
                   onClick={() => setLayout('chronological')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood ${
                     layout === 'chronological'
-                      ? 'bg-canvas text-ink'
-                      : 'text-ink-muted hover:text-ink'
+                      ? 'bg-paper-bright text-paper-ink border border-paper-rule'
+                      : 'text-paper-muted hover:text-paper-ink border border-transparent'
                   }`}
                 >
                   <List className="w-3.5 h-3.5" aria-hidden="true" />
@@ -198,30 +199,30 @@ export default function TimelineSection() {
           </div>
         </div>
 
-        {/* Legend line (plain text + tiny matching marker) */}
-        <div className="mt-6 mb-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink-muted">
+        {/* Legend line */}
+        <div className="mt-6 mb-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-paper-muted">
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="w-2.5 h-2.5 rounded-full bg-accent border border-accent"
+              className="w-2.5 h-2.5 rounded-full bg-oxblood border border-oxblood"
             />
             Professional &amp; Consulting Roles
           </span>
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="w-2.5 h-2.5 rounded-full bg-surface border border-ink"
+              className="w-2.5 h-2.5 rounded-full bg-paper-bright border border-paper-ink"
             />
             Academic Appointments, Degrees &amp; Research
           </span>
         </div>
 
         {showSplit ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14">
-            <div>
-              <h3 className="text-sm font-semibold text-ink pb-3 mb-6 border-b border-hairline">
-                Professional Experience
-                <span className="ml-2 font-mono-tabular font-normal text-ink-muted">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0">
+            <div className="lg:pr-12">
+              <h3 className="text-sm font-semibold text-paper-ink pb-3 mb-7 border-b-2 border-paper-ink flex items-baseline justify-between gap-4">
+                <span>Professional Experience</span>
+                <span className="font-mono-tabular font-normal text-xs text-paper-muted">
                   2016–Present
                 </span>
               </h3>
@@ -232,10 +233,10 @@ export default function TimelineSection() {
               </div>
             </div>
 
-            <div>
-              <h3 className="text-sm font-semibold text-ink pb-3 mb-6 border-b border-hairline">
-                Academic &amp; Research Track
-                <span className="ml-2 font-mono-tabular font-normal text-ink-muted">
+            <div className="lg:pl-12 lg:border-l lg:border-paper-rule">
+              <h3 className="text-sm font-semibold text-paper-ink pb-3 mb-7 border-b-2 border-paper-ink flex items-baseline justify-between gap-4">
+                <span>Academic &amp; Research Track</span>
+                <span className="font-mono-tabular font-normal text-xs text-paper-muted">
                   1995–Present
                 </span>
               </h3>

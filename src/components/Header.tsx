@@ -18,12 +18,12 @@ export default function Header({ onOpenContact }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-canvas/92 backdrop-blur-md border-b border-hairline">
+    <header className="sticky top-0 z-40 bg-ink-canvas/95 backdrop-blur-md border-b border-ink-border">
       <div className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-element brand wordmark */}
         <a
           href="#top"
-          className="font-display text-lg font-medium tracking-tight text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
+          className="font-display text-lg font-medium tracking-tight text-ink-text whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark focus-visible:ring-offset-2 focus-visible:ring-offset-ink-canvas rounded-sm"
         >
           {PROFILE.shortName}
         </a>
@@ -37,7 +37,7 @@ export default function Header({ onOpenContact }: HeaderProps) {
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap shrink-0 py-1 hover:text-ink underline-offset-4 hover:underline decoration-hairline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-sm"
+              className="whitespace-nowrap shrink-0 py-1 hover:text-ink-text underline-offset-4 hover:underline decoration-oxblood-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark focus-visible:ring-offset-2 focus-visible:ring-offset-ink-canvas rounded-sm"
             >
               {item.label}
             </a>
@@ -49,7 +49,7 @@ export default function Header({ onOpenContact }: HeaderProps) {
           <button
             type="button"
             onClick={onOpenContact}
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-accent hover:bg-accent-hover rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-ink-text bg-oxblood-btn hover:bg-oxblood-btn-hover rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark focus-visible:ring-offset-2 focus-visible:ring-offset-ink-canvas"
           >
             Contact
           </button>
@@ -59,7 +59,7 @@ export default function Header({ onOpenContact }: HeaderProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-ink hover:bg-surface transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm text-ink-text hover:bg-ink-surface transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -68,14 +68,14 @@ export default function Header({ onOpenContact }: HeaderProps) {
 
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-hairline bg-surface">
+        <div className="md:hidden border-t border-ink-border bg-ink-surface">
           <nav aria-label="Mobile navigation" className="px-6 py-4 flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-3 text-base font-medium text-ink-secondary hover:text-ink border-b border-hairline/60 last:border-b-0 transition-colors"
+                className="py-3 text-base font-medium text-ink-secondary hover:text-ink-text border-b border-ink-border/70 last:border-b-0 transition-colors"
               >
                 {item.label}
               </a>
@@ -86,7 +86,7 @@ export default function Header({ onOpenContact }: HeaderProps) {
                 setMobileOpen(false);
                 onOpenContact();
               }}
-              className="mt-3 w-full py-3 px-4 text-sm font-medium text-white bg-accent hover:bg-accent-hover rounded-md transition-colors cursor-pointer"
+              className="mt-3 w-full py-3 px-4 text-sm font-medium text-ink-text bg-oxblood-btn hover:bg-oxblood-btn-hover rounded-sm transition-colors cursor-pointer"
             >
               Contact
             </button>

@@ -63,36 +63,42 @@ export default function App() {
   const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   return (
-    <div id="top" className="min-h-screen bg-canvas text-ink">
+    <div id="top" className="min-h-screen bg-paper text-paper-ink">
       <Header onOpenContact={() => setContactOpen(true)} />
 
       <main>
-        {/* Split-screen editorial hero */}
-        <section className="pt-12 pb-16 md:pt-16 md:pb-20 border-b border-hairline">
+        {/* Band 1: Broadsheet Front Page Hero — Deep Ink-Slate */}
+        <section className="dark-band bg-ink-canvas text-ink-text pt-14 pb-16 md:pt-20 md:pb-20 border-b border-ink-border">
           <div className="max-w-6xl mx-auto px-6 md:px-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-              <div className="lg:col-span-7 flex flex-col justify-between py-2">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+              <div className="lg:col-span-7 flex flex-col justify-between py-1">
                 <div>
-                  <p className="text-sm font-medium text-ink-muted">
-                    {PROFILE.location}
-                    <span className="mx-2" aria-hidden="true">
-                      ·
-                    </span>
-                    Data Analytics &amp; Applied Economics
-                  </p>
+                  <div className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="w-8 h-[2px] bg-oxblood-dark shrink-0"
+                    />
+                    <p className="text-sm font-medium text-ink-secondary">
+                      {PROFILE.location}
+                      <span className="mx-2 text-ink-muted" aria-hidden="true">
+                        ·
+                      </span>
+                      Applied Economics &amp; Data Analytics
+                    </p>
+                  </div>
 
-                  <h1 className="mt-5 font-display text-[clamp(2.35rem,4.4vw,3.75rem)] leading-[1.08] font-medium tracking-[-0.025em] text-ink max-w-2xl">
+                  <h1 className="mt-7 font-display text-[clamp(2.65rem,5vw,4.35rem)] leading-[1.04] font-medium tracking-[-0.03em] text-ink-text max-w-2xl">
                     {PROFILE.headline}
                   </h1>
 
-                  <p className="mt-6 text-base md:text-[17px] leading-[1.68] text-ink-secondary max-w-[60ch]">
+                  <p className="mt-7 text-base md:text-[17px] leading-[1.7] text-ink-secondary max-w-[58ch]">
                     {PROFILE.lead}
                   </p>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <div className="mt-9 flex flex-wrap items-center gap-4">
                     <a
                       href="#timeline"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-accent hover:bg-accent-hover rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-ink-text bg-oxblood-btn hover:bg-oxblood-btn-hover rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark focus-visible:ring-offset-2 focus-visible:ring-offset-ink-canvas"
                     >
                       Explore Timeline
                       <ArrowDown className="w-4 h-4" />
@@ -100,22 +106,22 @@ export default function App() {
 
                     <a
                       href="#publications"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-ink bg-surface border border-hairline hover:border-ink/30 rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-ink-text bg-ink-surface border border-ink-border hover:border-ink-secondary rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark focus-visible:ring-offset-2 focus-visible:ring-offset-ink-canvas"
                     >
                       View Publications
                     </a>
                   </div>
                 </div>
 
-                {/* Quiet unboxed profile links row */}
-                <div className="mt-10 pt-6 border-t border-hairline flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                {/* Unboxed profile index strip */}
+                <div className="mt-12 pt-6 border-t border-ink-border flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                   {PROFILE.links.map((link) => (
                     <a
                       key={link.label}
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-ink-secondary hover:text-accent transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-text underline-offset-4 hover:underline decoration-oxblood-dark transition-colors whitespace-nowrap shrink-0"
                     >
                       {link.label}
                       <ArrowUpRight className="w-3.5 h-3.5 text-ink-muted" />
@@ -124,37 +130,48 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5">
-                <div className="relative h-80 sm:h-96 lg:h-full lg:min-h-[460px] w-full overflow-hidden rounded-xl border border-hairline bg-surface">
-                  {!heroImgFailed ? (
-                    <img
-                      src={heroLondonImg}
-                      alt="Contemporary limestone and glass London architecture photographed under cool overcast daylight"
-                      referrerPolicy="no-referrer"
-                      onError={() => setHeroImgFailed(true)}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-canvas text-ink-muted">
-                      <Landmark className="w-8 h-8 mb-3" />
-                      <span className="font-display text-xl text-ink">
-                        {PROFILE.name}
-                      </span>
-                      <span className="mt-1 text-sm">{PROFILE.location}</span>
-                    </div>
-                  )}
-                </div>
+              <div className="lg:col-span-5 flex flex-col">
+                <figure className="flex flex-col h-full m-0">
+                  <div className="relative h-80 sm:h-96 lg:h-full lg:min-h-[460px] w-full overflow-hidden rounded-sm border border-ink-border bg-ink-surface">
+                    {!heroImgFailed ? (
+                      <img
+                        src={heroLondonImg}
+                        alt="Contemporary limestone and glass London architecture photographed under cool overcast daylight"
+                        referrerPolicy="no-referrer"
+                        onError={() => setHeroImgFailed(true)}
+                        className="w-full h-full object-cover contrast-[1.04] brightness-[0.94]"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-ink-surface text-ink-muted">
+                        <Landmark className="w-8 h-8 mb-3 text-oxblood-dark" />
+                        <span className="font-display text-xl text-ink-text">
+                          {PROFILE.name}
+                        </span>
+                        <span className="mt-1 text-sm">{PROFILE.location}</span>
+                      </div>
+                    )}
+                  </div>
+                  <figcaption className="mt-3 flex items-center justify-between gap-4 text-xs text-ink-muted font-mono-tabular">
+                    <span>City of London · Advisory &amp; Research</span>
+                    <span>Est. 1999</span>
+                  </figcaption>
+                </figure>
               </div>
             </div>
 
-            {/* Full-width 4-column quantitative snapshot row below hero split */}
-            <dl className="mt-12 pt-8 border-t border-hairline grid grid-cols-2 lg:grid-cols-4 gap-8">
-              {PROFILE.snapshot.map((item) => (
-                <div key={item.label}>
-                  <dt className="font-display text-2xl md:text-3xl font-medium tracking-tight text-ink tabular-nums">
+            {/* Broadsheet ruled 4-column index strip */}
+            <dl className="mt-14 pt-8 border-t border-ink-border grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
+              {PROFILE.snapshot.map((item, idx) => (
+                <div
+                  key={item.label}
+                  className={`${
+                    idx > 0 ? 'lg:pl-6 lg:border-l lg:border-ink-border' : ''
+                  }`}
+                >
+                  <dt className="font-display text-3xl md:text-4xl font-medium tracking-tight text-ink-text tabular-nums">
                     {item.value}
                   </dt>
-                  <dd className="mt-1 text-sm font-medium text-ink">
+                  <dd className="mt-1.5 text-sm font-medium text-ink-text">
                     {item.label}
                   </dd>
                   <dd className="mt-0.5 text-xs text-ink-muted">
@@ -166,108 +183,122 @@ export default function App() {
           </div>
         </section>
 
-        {/* About & positioning */}
+        {/* Band 2: Editorial Profile — Crisp Stone-Ivory Paper */}
         <section
           id="about"
-          className="py-20 md:py-24 border-b border-hairline bg-surface scroll-mt-16"
+          className="py-20 md:py-24 border-b border-paper-rule bg-paper text-paper-ink scroll-mt-16"
         >
-          <div className="max-w-6xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <p className="text-xs font-medium text-ink-muted mb-2">Profile</p>
-              <h2 className="font-display text-3xl font-medium tracking-tight text-ink">
-                Analytics translator, economist, and educator
-              </h2>
-            </div>
+          <div className="max-w-6xl mx-auto px-6 md:px-10">
+            <div className="border-t-2 border-paper-ink pt-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+              <div className="lg:col-span-4">
+                <p className="font-mono-tabular text-xs font-medium text-oxblood mb-2">
+                  Editorial Profile
+                </p>
+                <h2 className="font-display text-3xl md:text-[2.15rem] leading-[1.14] font-medium tracking-tight text-paper-ink">
+                  Analytics translator, economist, and educator
+                </h2>
+              </div>
 
-            <div className="lg:col-span-8 space-y-6">
-              <p className="text-base md:text-lg leading-[1.7] text-ink-secondary max-w-[65ch]">
-                {PROFILE.bioExtended}
-              </p>
+              <div className="lg:col-span-8 space-y-8">
+                <p className="text-base md:text-lg leading-[1.72] text-paper-secondary max-w-[64ch]">
+                  {PROFILE.bioExtended}
+                </p>
 
-              <div className="pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
-                <div>
-                  <h3 className="font-semibold text-ink">Enterprise Advisory</h3>
-                  <p className="mt-1.5 text-ink-secondary leading-relaxed">
-                    Data strategy, AI adoption, commercial analytics, and
-                    pre-sales solution framing across enterprise sectors.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-ink">Empirical Methods</h3>
-                  <p className="mt-1.5 text-ink-secondary leading-relaxed">
-                    Econometrics, Data Envelopment Analysis (DEA), PCA-MDEA,
-                    causal inference, and survey calibration.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-ink">Research Domains</h3>
-                  <p className="mt-1.5 text-ink-secondary leading-relaxed">
-                    Cultural &amp; creative industries, performing arts
-                    efficiency, regional innovation, and public statistics.
-                  </p>
+                <div className="pt-7 border-t border-paper-rule grid grid-cols-1 sm:grid-cols-3 gap-7 text-sm">
+                  <div className="sm:pr-4">
+                    <h3 className="font-display text-lg font-medium text-paper-ink">
+                      Enterprise Advisory
+                    </h3>
+                    <p className="mt-2 text-paper-secondary leading-relaxed">
+                      Data strategy, AI adoption, commercial analytics, and
+                      pre-sales solution framing across enterprise sectors.
+                    </p>
+                  </div>
+                  <div className="sm:px-5 sm:border-l sm:border-paper-rule">
+                    <h3 className="font-display text-lg font-medium text-paper-ink">
+                      Empirical Methods
+                    </h3>
+                    <p className="mt-2 text-paper-secondary leading-relaxed">
+                      Econometrics, Data Envelopment Analysis (DEA), PCA-MDEA,
+                      causal inference, and survey calibration.
+                    </p>
+                  </div>
+                  <div className="sm:pl-5 sm:border-l sm:border-paper-rule">
+                    <h3 className="font-display text-lg font-medium text-paper-ink">
+                      Research Domains
+                    </h3>
+                    <p className="mt-2 text-paper-secondary leading-relaxed">
+                      Cultural &amp; creative industries, performing arts
+                      efficiency, regional innovation, and public statistics.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Dual-track interactive timeline */}
+        {/* Band 3: Dual-track interactive timeline — Bright Paper */}
         <TimelineSection />
 
-        {/* Achievements & accomplishments */}
+        {/* Band 4: Achievements & Accomplishments — Full-Bleed Dark Ink-Slate */}
         <section
           id="achievements"
-          className="py-20 md:py-24 border-b border-hairline bg-surface scroll-mt-16"
+          className="dark-band py-20 md:py-24 bg-ink-canvas text-ink-text border-t border-b border-ink-border scroll-mt-16"
         >
           <div className="max-w-6xl mx-auto px-6 md:px-10">
-            <div className="max-w-2xl pb-10 border-b border-hairline">
-              <p className="text-xs font-medium text-ink-muted mb-2">
-                Selected Impact
-              </p>
-              <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-ink">
-                Achievements and accomplishments
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
+            <div className="border-t-2 border-ink-text pt-8 pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-ink-border">
+              <div className="max-w-2xl">
+                <p className="font-mono-tabular text-xs font-medium text-oxblood-dark mb-2">
+                  Annual Review · Selected Impact
+                </p>
+                <h2 className="font-display text-3xl md:text-5xl leading-[1.08] font-medium tracking-tight text-ink-text">
+                  Achievements and accomplishments
+                </h2>
+              </div>
+              <p className="text-sm leading-relaxed text-ink-secondary max-w-sm">
                 Core contributions across consulting delivery, payments
                 analytics, university programme leadership, peer-reviewed
                 research, and thought leadership.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 border-b border-hairline">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-b border-ink-border">
               {ACHIEVEMENTS.map((item, idx) => (
                 <article
                   key={item.index}
-                  className={`py-8 md:py-9 flex flex-col justify-between gap-5 ${
-                    idx >= 3 ? 'md:border-t md:border-hairline' : ''
+                  className={`py-9 flex flex-col justify-between gap-6 border-b last:border-b-0 md:border-b-0 border-ink-border ${
+                    idx >= 3 ? 'lg:border-t lg:border-ink-border' : ''
                   } ${
-                    idx % 3 !== 0 ? 'lg:pl-8 lg:border-l lg:border-hairline' : 'lg:pr-8'
+                    idx % 3 !== 0 ? 'lg:pl-8 lg:border-l lg:border-ink-border' : 'lg:pr-8'
                   } ${
                     idx % 3 === 1 ? 'lg:pr-8' : ''
                   } ${
-                    idx % 2 === 1 ? 'md:max-lg:pl-8 md:max-lg:border-l md:max-lg:border-hairline' : 'md:max-lg:pr-8'
+                    idx % 2 === 1
+                      ? 'md:max-lg:pl-8 md:max-lg:border-l md:max-lg:border-ink-border'
+                      : 'md:max-lg:pr-8'
                   } ${
-                    idx >= 2 ? 'md:max-lg:border-t md:max-lg:border-hairline' : ''
+                    idx >= 2 ? 'md:max-lg:border-t md:max-lg:border-ink-border' : ''
                   }`}
                 >
                   <div>
                     <div className="flex items-baseline justify-between gap-4">
-                      <span className="font-mono-tabular text-xs font-medium text-accent">
+                      <span className="font-display text-3xl font-medium text-oxblood-dark tabular-nums">
                         {item.index}
                       </span>
-                      <span className="text-xs text-ink-muted">
+                      <span className="font-mono-tabular text-[11px] text-ink-muted">
                         {item.category}
                       </span>
                     </div>
-                    <h3 className="mt-4 font-display text-xl font-medium tracking-tight text-ink">
+                    <h3 className="mt-5 font-display text-xl md:text-[1.35rem] leading-snug font-medium tracking-tight text-ink-text">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                    <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
                       {item.detail}
                     </p>
                   </div>
 
-                  <p className="text-xs text-ink-muted pt-3 border-t border-hairline/70">
+                  <p className="text-xs font-mono-tabular text-ink-muted pt-4 border-t border-ink-border">
                     {item.evidence}
                   </p>
                 </article>
@@ -276,48 +307,57 @@ export default function App() {
           </div>
         </section>
 
-        {/* Publications & research */}
+        {/* Band 5: Publications & research archive — Stone-Ivory Paper */}
         <PublicationsSection />
 
-        {/* Writing & commentary */}
-        <section id="writing" className="py-20 md:py-24 scroll-mt-16">
+        {/* Band 6: Selected Writing — Bright Paper */}
+        <section
+          id="writing"
+          className="py-20 md:py-24 bg-paper-bright text-paper-ink scroll-mt-16"
+        >
           <div className="max-w-6xl mx-auto px-6 md:px-10">
-            <div className="max-w-2xl pb-10 border-b border-hairline">
-              <p className="text-xs font-medium text-ink-muted mb-2">
-                Essays &amp; Commentary
-              </p>
-              <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-ink">
-                Selected writing
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
+            <div className="border-t-2 border-paper-ink pt-8 pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-paper-rule">
+              <div className="max-w-2xl">
+                <p className="font-mono-tabular text-xs font-medium text-oxblood mb-2">
+                  Essays &amp; Commentary
+                </p>
+                <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-paper-ink">
+                  Selected writing
+                </h2>
+              </div>
+              <p className="text-sm leading-relaxed text-paper-secondary max-w-sm">
                 Industry thought leadership, digital strategy guides, and
                 science communication connecting economics, AI, and analytics.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-              {WRITING_AND_COMMENTARY.map((item) => (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-0 mt-0 border-b border-paper-rule">
+              {WRITING_AND_COMMENTARY.map((item, idx) => (
                 <a
                   key={item.id}
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-6 bg-surface border border-hairline hover:border-ink/30 rounded-xl flex flex-col justify-between gap-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className={`group py-8 flex flex-col justify-between gap-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood ${
+                    idx > 0
+                      ? 'border-t md:border-t-0 md:border-l border-paper-rule md:pl-7'
+                      : ''
+                  } ${idx < WRITING_AND_COMMENTARY.length - 1 ? 'md:pr-7' : ''}`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3 text-xs text-ink-muted">
+                    <div className="flex items-center justify-between gap-3 font-mono-tabular text-xs text-paper-muted">
                       <span>{item.platform}</span>
-                      <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-accent transition-colors shrink-0" />
+                      <ArrowUpRight className="w-4 h-4 text-paper-muted group-hover:text-oxblood transition-colors shrink-0" />
                     </div>
-                    <h3 className="mt-3 font-semibold text-base text-ink group-hover:text-accent transition-colors">
+                    <h3 className="mt-4 font-display text-xl font-medium tracking-tight text-paper-ink group-hover:text-oxblood transition-colors">
                       {item.name}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                    <p className="mt-2.5 text-sm leading-relaxed text-paper-secondary">
                       {item.description}
                     </p>
                   </div>
-                  <span className="text-xs font-medium text-ink-muted">
-                    {item.kind}
+                  <span className="text-xs font-medium text-oxblood group-hover:underline underline-offset-4">
+                    Read on {item.platform}
                   </span>
                 </a>
               ))}
@@ -325,18 +365,18 @@ export default function App() {
           </div>
         </section>
 
-        {/* Social channels */}
+        {/* Band 7: Social Channels — Dark Ink-Slate */}
         <section
           id="social"
-          className="py-16 md:py-20 border-t border-hairline bg-canvas scroll-mt-16"
+          className="dark-band py-16 md:py-20 bg-ink-canvas text-ink-text border-t border-ink-border scroll-mt-16"
         >
           <div className="max-w-6xl mx-auto px-6 md:px-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-ink-border">
               <div>
-                <p className="text-xs font-medium text-ink-muted mb-1.5">
+                <p className="font-mono-tabular text-xs font-medium text-oxblood-dark mb-1.5">
                   Elsewhere
                 </p>
-                <h2 className="font-display text-2xl md:text-3xl font-medium tracking-tight text-ink">
+                <h2 className="font-display text-2xl md:text-3xl font-medium tracking-tight text-ink-text">
                   Connect across platforms
                 </h2>
               </div>
@@ -345,27 +385,27 @@ export default function App() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
               {SOCIAL_TILES.map((tile) => (
                 <a
                   key={tile.id}
                   href={tile.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-6 bg-surface border border-hairline hover:border-accent/45 rounded-xl flex flex-col justify-between gap-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="group p-6 bg-ink-surface border border-ink-border hover:border-oxblood-dark rounded-sm flex flex-col justify-between gap-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-canvas border border-hairline text-ink group-hover:text-accent group-hover:border-accent/30 transition-colors">
+                    <div className="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-ink-canvas border border-ink-border text-ink-text group-hover:text-oxblood-dark group-hover:border-oxblood-dark/60 transition-colors">
                       <SocialMark id={tile.id} />
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-accent transition-colors shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-oxblood-dark transition-colors shrink-0" />
                   </div>
 
                   <div>
-                    <h3 className="font-semibold text-base text-ink group-hover:text-accent transition-colors">
+                    <h3 className="font-display text-lg font-medium text-ink-text group-hover:text-oxblood-dark transition-colors">
                       {tile.platform}
                     </h3>
-                    <p className="mt-0.5 font-mono-tabular text-xs text-ink-muted">
+                    <p className="mt-0.5 font-mono-tabular text-xs text-ink-muted break-words">
                       {tile.handle}
                     </p>
                     <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
@@ -379,48 +419,50 @@ export default function App() {
         </section>
       </main>
 
-      {/* Quiet editorial footer */}
-      <footer className="border-t border-hairline bg-surface">
+      {/* Colophon Footer — Deepest Ink */}
+      <footer className="bg-colophon text-ink-secondary border-t border-ink-border">
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <p className="font-display text-base font-medium text-ink">
+            <p className="font-display text-lg font-medium text-ink-text">
               {PROFILE.name}
             </p>
-            <p className="mt-1 text-xs text-ink-muted">
-              &copy; 2026 Francisco Marco-Serrano · {PROFILE.handle} · Hosted on
-              GitHub Pages
+            <p className="mt-1 font-mono-tabular text-xs text-ink-muted">
+              &copy; 2026 {PROFILE.name} · kproductivity.com
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink-secondary">
-            <a href="#about" className="hover:text-ink transition-colors">
+            <a href="#about" className="hover:text-ink-text transition-colors">
               About
             </a>
-            <a href="#timeline" className="hover:text-ink transition-colors">
+            <a href="#timeline" className="hover:text-ink-text transition-colors">
               Timeline
             </a>
-            <a href="#publications" className="hover:text-ink transition-colors">
+            <a
+              href="#publications"
+              className="hover:text-ink-text transition-colors"
+            >
               Publications
             </a>
             <a
               href="https://github.com/kproductivity/website"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-ink transition-colors"
+              className="hover:text-ink-text transition-colors"
             >
               Source
             </a>
             <button
               type="button"
               onClick={() => window.print()}
-              className="hover:text-ink transition-colors cursor-pointer"
+              className="hover:text-ink-text transition-colors cursor-pointer"
             >
               Print CV
             </button>
             <button
               type="button"
               onClick={() => setContactOpen(true)}
-              className="font-medium text-accent hover:text-accent-hover cursor-pointer"
+              className="font-medium text-oxblood-dark hover:text-ink-text cursor-pointer"
             >
               Contact
             </button>

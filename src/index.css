@@ -5,22 +5,34 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #f8f9fa;
-  --color-surface: #ffffff;
-  --color-ink: #14181f;
-  --color-ink-secondary: #475060;
-  --color-ink-muted: #647082;
-  --color-hairline: #e2e6ec;
-  --color-accent: #1d4ed8;
-  --color-accent-hover: #1e40af;
-  --color-accent-soft: #eff4ff;
+  /* Broadsheet Editorial Palette — Ink-Slate, Stone-Ivory Paper, Oxblood Accent */
+  --color-ink-canvas: #10151c;
+  --color-ink-surface: #171e28;
+  --color-ink-border: #2a3342;
+  --color-ink-text: #f3f1ec;
+  --color-ink-secondary: #bcc4d0;
+  --color-ink-muted: #939ead;
+
+  --color-paper: #f3f1ec;
+  --color-paper-bright: #faf9f6;
+  --color-paper-ink: #14181f;
+  --color-paper-secondary: #3c4350;
+  --color-paper-muted: #5d6472;
+  --color-paper-rule: #d5d0c6;
+
+  --color-oxblood: #8b1e2d;
+  --color-oxblood-hover: #6e1522;
+  --color-oxblood-btn: #9a2434;
+  --color-oxblood-btn-hover: #b22d3f;
+  --color-oxblood-dark: #e27885;
+  --color-colophon: #0a0e13;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--color-paper);
+    color: var(--color-paper-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -28,14 +40,19 @@
 
   body {
     margin: 0;
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--color-paper);
+    color: var(--color-paper-ink);
   }
 
   h1,
   h2,
   h3 {
     text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #8b1e2d;
+    color: #f3f1ec;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -55,6 +72,7 @@
 
 .font-display {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
 }
 
 .font-mono-tabular {
@@ -66,9 +84,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Broadsheet optical compensation for light text on dark ink-slate */
+.dark-band {
+  letter-spacing: 0.006em;
+}
+
 @media print {
   header,
   footer,
+  #social,
   [role="dialog"],
   [role="group"],
   input[type="search"],
@@ -77,10 +101,16 @@
   }
 
   body,
-  html {
+  html,
+  section {
     background: #ffffff !important;
     color: #14181f !important;
-    font-size: 11pt;
+    font-size: 10.5pt;
+  }
+
+  section * {
+    color: #14181f !important;
+    border-color: #d4d4d8 !important;
   }
 
   section {
@@ -98,4 +128,3 @@
     text-decoration: none !important;
   }
 }
-
