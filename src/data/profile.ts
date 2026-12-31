@@ -123,8 +123,8 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     role: 'Principal, Data Analytics Consulting',
     organization: 'EPAM Systems',
     location: 'London, UK',
-    period: 'Jul 2026 – Present',
-    sortYear: 2026.7,
+    period: 'Jun 2026 – Present',
+    sortYear: 2026.6,
     context: 'Data Science & AI Advisory',
     summary:
       'Returned to EPAM Systems in a Principal consulting role focused on enterprise data analytics advisory, AI solution strategy, and technical client engagements.',
@@ -152,8 +152,8 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     role: 'Senior Manager, Data Analytics Consulting',
     organization: 'EPAM Systems',
     location: 'London, UK',
-    period: 'Nov 2019 – Mar 2025',
-    sortYear: 2025.1,
+    period: 'Nov 2019 – Apr 2025',
+    sortYear: 2025.25,
     context: 'Data Science & AI Advisory',
     summary:
       'Provided data science advisory services, commercial collateral development, and analytics consulting across operational and tactical client solutions.',
@@ -211,6 +211,63 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     ],
   },
   {
+    id: 'business-research-consultant',
+    track: 'professional',
+    role: 'Business Research Consultant',
+    organization: 'Self-employed',
+    location: 'Vila-real, Spain',
+    period: 'Oct 2007 – Sep 2012',
+    sortYear: 2012.75,
+    context: 'Independent Consulting & Research',
+    summary:
+      'Produced professional and technical reports on data-driven research using input–output modelling for economic impact analysis, data envelopment analysis for productivity benchmarking, and econometric methods. Coordinated market research including statistical sampling and questionnaire design, and delivered corporate training.',
+    highlights: [
+      'Worked primarily in creative industries and tourism sectors, alongside projects in automotive and the third sector.',
+      'Applied methods & tools: Mathematical productivity & efficiency analysis, Input–Output models, Desk research, Semistructured interviews, Computer aided web interviewing (CAWI), Computer aided telephone interviewing (CATI), Statistical sampling and analysis.',
+    ],
+  },
+  {
+    id: 'liverpool-lecturer',
+    track: 'academic',
+    role: 'Honorary Lecturer',
+    organization: 'University of Liverpool Online',
+    location: 'Netherlands',
+    period: 'Mar 2016 – Apr 2020',
+    sortYear: 2020.3,
+    context: 'Freelance · Postgraduate & MBA Teaching',
+    summary:
+      'Online instructor in the Masters in Management, including the MBA.',
+    highlights: [],
+  },
+  {
+    id: 'mmu-examiner',
+    track: 'academic',
+    role: 'External Examiner',
+    organization: 'Manchester Metropolitan University',
+    location: 'Manchester Area, UK',
+    period: 'Sep 2015 – Aug 2019',
+    sortYear: 2019.65,
+    context: 'Part-time · Academic Standards',
+    summary:
+      'Served as External Examiner for the Economics streams at MMU, providing independent assessment of academic standards and the quality of assessment.',
+    highlights: [
+      'Examined subjects: Firm’s Behaviour, Markets and Environments; Economics of Money and Banking; International Business and Global Change; International Economics; Economic Applications and Practice; and Economics of European Monetary Union.',
+    ],
+  },
+  {
+    id: 'liverpool-teacher',
+    track: 'academic',
+    role: 'Honorary Recognised Teacher',
+    organization: 'University of Liverpool Online',
+    location: 'Netherlands',
+    period: 'Nov 2014 – Feb 2016',
+    sortYear: 2016.1,
+    context: 'Freelance · Online Teaching',
+    summary:
+      'Freelance academic teaching appointment with University of Liverpool Online.',
+    highlights: [],
+  },
+  {
     id: 'gsm-london',
     track: 'academic',
     role: 'Senior Lecturer in Economics & Programme Leader',
@@ -259,6 +316,51 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     ],
   },
   {
+    id: 'uji-lecturer',
+    track: 'academic',
+    role: 'Adjunct Lecturer',
+    organization: 'Universitat Jaume I',
+    location: 'Greater Castellón de la Plana Area, Spain',
+    period: 'Sep 2008 – Sep 2012',
+    sortYear: 2012.7,
+    context: 'Part-time · Economics Department',
+    summary:
+      'Part-time lecturer in the Economics Department, teaching undergraduate economics, econometrics, and quantitative methods across business and law degrees.',
+    highlights: [
+      'Subjects taught: Econometrics (BSc Business Administration), Economics (Bachelor of Laws, BSc Business Administration), International Economics (BSc Business Administration), Environmental Economics (Bachelor of Business Administration), Quantitative Methodologies (Business Degrees), and Spanish Economy (BSc Business Administration).',
+    ],
+  },
+  {
+    id: 'uv-lecturer',
+    track: 'academic',
+    role: 'Adjunct Lecturer',
+    organization: 'Universitat de València',
+    location: 'Valencian Community, Spain',
+    period: 'Jan 2008 – Aug 2012',
+    sortYear: 2012.6,
+    context: 'Part-time · Business Administration Department',
+    summary:
+      'Part-time lecturer in the Business Administration Department, teaching undergraduate and postgraduate modules across business, tourism, labour studies, and HR programmes.',
+    highlights: [
+      'Subjects taught: Business Administration (BSc Business, Master of Tourism), Business Strategy (Bachelor of Labour Studies, Master of Tourism), Introduction to University Studies (BSc Tourism), Organisational Design (Master of Employment & HR), Organisation & Methods (BSc Labour Studies), and Principles of Business Strategy (Bachelor of Labour Studies).',
+    ],
+  },
+  {
+    id: 'uibs-faculty',
+    track: 'academic',
+    role: 'Faculty Member',
+    organization: 'United International Business Schools',
+    location: 'Valencia, Spain',
+    period: 'May 2011 – Dec 2011',
+    sortYear: 2011.95,
+    context: 'Freelance · Valencia Business School (VBS)',
+    summary:
+      'Taught three graduate modules at the Valencia Business School (VBS), part of the United International Business Schools (UIBS) network.',
+    highlights: [
+      'Graduate modules taught: Operational Decision-Making Tools, Operations Management, and Total Quality Management (TQM).',
+    ],
+  },
+  {
     id: 'uv-master',
     track: 'academic',
     role: 'Master of Advanced Studies (DEA) in Economics',
@@ -271,6 +373,36 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
       'Completed postgraduate research training in economics, econometrics, and non-parametric efficiency modelling (Data Envelopment Analysis).',
     highlights: [
       'Focused on productivity frontiers, managerial efficiency, and applied empirical methods in cultural and industrial sectors.',
+    ],
+  },
+  {
+    id: 'uv-lecturer-2000',
+    track: 'academic',
+    role: 'Adjunct Lecturer',
+    organization: 'Universitat de València',
+    location: 'Valencian Community, Spain',
+    period: 'Oct 2000 – Nov 2000',
+    sortYear: 2000.9,
+    context: 'Part-time · Applied Economics Department',
+    summary:
+      'Part-time lecturer in the Applied Economics Department, teaching “Economics Policy” for first-year students in the Degree on Law Studies.',
+    highlights: [],
+  },
+  {
+    id: 'uv-scholarship',
+    track: 'academic',
+    role: 'Scholarship Holder',
+    organization: 'Universitat de València',
+    location: 'Valencian Community, Spain',
+    period: 'Oct 1998 – Oct 1999',
+    sortYear: 1999.8,
+    context: 'Internship · Applied Economics Department',
+    summary:
+      'Undergraduate Student Research Grant from the Spanish Ministry of Education & Science, focused on cultural economics and the analysis of efficiency and productivity of cultural performances.',
+    highlights: [
+      'Researched for the project “Sectors Culturals com a Estratègia de Desenvolupament Territorial a les Comarques Centrals Valencianes” (Cultural Sectors as a Territorial Development Strategy in the Comarques Centrals Valencianes).',
+      'Grant from Universitat de València, financed by CONCERCOST-TERRA through the Consorci de Comarques Centrals Valencianes.',
+      'Department of Applied Economics · Main Researcher: Pau Rausell-Köster.',
     ],
   },
   {
@@ -433,7 +565,7 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
       },
       {
         title: 'Higher Education & Research',
-        context: 'GSM London · UOC · Universitat de València',
+        context: 'Liverpool Online · MMU · GSM · UJI · UOC · UV',
       },
       {
         title: 'Public Sector & Policy',
@@ -441,7 +573,7 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
       },
       {
         title: 'Cultural & Creative Industries',
-        context: 'Econcult · Performing arts & regional policy',
+        context: 'Econcult · Independent consulting · Tourism & third sector',
       },
     ],
   },
@@ -467,11 +599,11 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
       },
       {
         title: 'Operational Research & Efficiency (DEA)',
-        context: 'Productivity frontiers, DEA & PCA-MDEA',
+        context: 'Productivity frontiers, DEA, PCA-MDEA & Input–Output models',
       },
       {
         title: 'Statistics & Survey Methodology',
-        context: 'Sampling design, online panels & calibration',
+        context: 'CAWI, CATI, sampling, questionnaires & calibration',
       },
       {
         title: 'Experimentation & Measurement',

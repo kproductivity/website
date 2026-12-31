@@ -5,16 +5,24 @@ import { TIMELINE_ENTRIES, type TimelineEntry } from '../data/profile';
 type TrackFilter = 'all' | 'professional' | 'academic';
 type LayoutMode = 'chronological' | 'split';
 
-function TimelineItem({ entry }: { entry: TimelineEntry }) {
+function TimelineItem({
+  entry,
+  isLast = false,
+}: {
+  entry: TimelineEntry;
+  isLast?: boolean;
+}) {
   const [expanded, setExpanded] = useState(true);
 
   return (
-    <article className="group relative pl-7 pb-10 last:pb-2">
+    <article className={`relative pl-7 ${isLast ? 'pb-2' : 'pb-10'}`}>
       {/* Hairline vertical timeline stem */}
-      <span
-        aria-hidden="true"
-        className="absolute left-[5px] top-2 bottom-0 w-px bg-paper-rule group-last:hidden"
-      />
+      {!isLast && (
+        <span
+          aria-hidden="true"
+          className="absolute left-[5px] top-2 bottom-0 w-px bg-paper-rule"
+        />
+      )}
       {/* Timeline axis marker */}
       <span
         aria-hidden="true"
@@ -223,12 +231,29 @@ export default function TimelineSection() {
               <h3 className="text-sm font-semibold text-paper-ink pb-3 mb-7 border-b-2 border-paper-ink flex items-baseline justify-between gap-4">
                 <span>Professional Experience</span>
                 <span className="font-mono-tabular font-normal text-xs text-paper-muted">
-                  2016–Present
+                  2007–Present
                 </span>
               </h3>
               <div>
-                {professionalEntries.map((entry) => (
-                  <TimelineItem key={entry.id} entry={entry} />
+                {professionalEntries.map((entry, idx) => (
+                  <div key={entry.id}>
+                    {entry.id === 'business-research-consultant' && (
+                      <div className="relative pl-7 pb-8">
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-[5px] top-0 bottom-0 w-px border-l border-dashed border-paper-rule"
+                        />
+                        <p className="font-mono-tabular text-[11px] text-paper-muted">
+                          Oct 2012 – Jan 2016 · Full-time lecturing at GSM London
+                          (see Academic Track)
+                        </p>
+                      </div>
+                    )}
+                    <TimelineItem
+                      entry={entry}
+                      isLast={idx === professionalEntries.length - 1}
+                    />
+                  </div>
                 ))}
               </div>
             </div>
@@ -241,16 +266,38 @@ export default function TimelineSection() {
                 </span>
               </h3>
               <div>
-                {academicEntries.map((entry) => (
-                  <TimelineItem key={entry.id} entry={entry} />
+                {academicEntries.map((entry, idx) => (
+                  <TimelineItem
+                    key={entry.id}
+                    entry={entry}
+                    isLast={idx === academicEntries.length - 1}
+                  />
                 ))}
               </div>
             </div>
           </div>
         ) : (
           <div className="max-w-3xl">
-            {filteredEntries.map((entry) => (
-              <TimelineItem key={entry.id} entry={entry} />
+            {filteredEntries.map((entry, idx) => (
+              <div key={entry.id}>
+                {filter === 'professional' &&
+                  entry.id === 'business-research-consultant' && (
+                    <div className="relative pl-7 pb-8">
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-[5px] top-0 bottom-0 w-px border-l border-dashed border-paper-rule"
+                      />
+                      <p className="font-mono-tabular text-[11px] text-paper-muted">
+                        Oct 2012 – Jan 2016 · Full-time lecturing at GSM London
+                        (see Academic Track)
+                      </p>
+                    </div>
+                  )}
+                <TimelineItem
+                  entry={entry}
+                  isLast={idx === filteredEntries.length - 1}
+                />
+              </div>
             ))}
           </div>
         )}
