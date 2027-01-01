@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, X } from 'lucide-react';
+import { Check, Copy, Mail, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+import ContactForm from './ContactForm';
 
 interface ContactModalProps {
   open: boolean;
@@ -36,11 +37,11 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="contact-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-canvas/70 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-canvas/70 backdrop-blur-[2px] overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-paper-bright border border-paper-rule border-t-4 border-t-oxblood rounded-sm p-6 md:p-8 shadow-xl"
+        className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-paper-bright border border-paper-rule border-t-4 border-t-oxblood rounded-sm p-6 md:p-8 shadow-xl my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -66,18 +67,16 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           </button>
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-paper-secondary">
-          Based in {PROFILE.location}. Available for conversations on data
-          analytics strategy, AI adoption, applied econometrics, and academic
-          collaboration.
+        <p className="mt-2.5 text-sm leading-relaxed text-paper-secondary">
+          Based in {PROFILE.location}. Use the form below or email directly.
         </p>
 
-        <div className="mt-5 p-4 bg-paper border border-paper-rule rounded-sm flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-4 mb-6 p-3.5 bg-paper border border-paper-rule rounded-sm flex flex-wrap items-center justify-between gap-3">
           <a
             href={`mailto:${PROFILE.email}`}
             className="inline-flex items-center gap-2 text-sm font-medium text-paper-ink hover:text-oxblood transition-colors"
           >
-            <Mail className="w-4 h-4 text-paper-muted" />
+            <Mail className="w-4 h-4 text-paper-muted shrink-0" aria-hidden="true" />
             {PROFILE.email}
           </a>
 
@@ -88,45 +87,19 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
                 Copied
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                 Copy email
               </>
             )}
           </button>
         </div>
 
-        <div className="mt-6">
-          <h3 className="text-xs font-semibold text-paper-ink mb-3">
-            Verified Profiles &amp; Directories
-          </h3>
-          <ul className="divide-y divide-paper-rule border-t-2 border-t-paper-ink border-b border-b-paper-rule">
-            {PROFILE.links.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="py-3 flex items-center justify-between gap-4 text-sm hover:text-oxblood transition-colors group"
-                >
-                  <div>
-                    <span className="font-medium text-paper-ink group-hover:text-oxblood">
-                      {link.label}
-                    </span>
-                    <span className="ml-2 font-mono-tabular text-[11px] text-paper-muted">
-                      {link.note}
-                    </span>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-paper-muted group-hover:text-oxblood shrink-0" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ContactForm idPrefix="modal-contact" compact />
       </div>
     </div>
   );

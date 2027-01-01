@@ -64,6 +64,9 @@ export const PROFILE = {
   handle: 'kproductivity',
   location: 'London, United Kingdom',
   email: 'Francis.Marco@gmail.com',
+  // Optional: paste a Formspree/Web3Forms POST endpoint to submit enquiries silently in-page.
+  // Leave empty to open a pre-filled email draft (works statically on GitHub Pages).
+  contactFormEndpoint: '',
   headline: 'Bridging economics, research, and enterprise analytics.',
   lead:
     'Principal in Data Analytics Consulting at EPAM Systems, economist, and published researcher. Over twenty-five years translating quantitative rigour—from econometrics and operational research to applied AI and commercial analytics—into measurable organisational outcomes.',

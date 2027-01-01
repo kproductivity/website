@@ -4,6 +4,7 @@ import Header from './components/Header';
 import ExpertiseSection from './components/ExpertiseSection';
 import TimelineSection from './components/TimelineSection';
 import PublicationsSection from './components/PublicationsSection';
+import ContactSection from './components/ContactSection';
 import ContactModal from './components/ContactModal';
 import {
   ACHIEVEMENTS,
@@ -421,6 +422,9 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* Band 8: Correspondence & Contact Form — Stone-Ivory Paper */}
+        <ContactSection />
       </main>
 
       {/* Colophon Footer — Deepest Ink */}
