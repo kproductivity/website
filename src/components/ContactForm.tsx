@@ -14,7 +14,7 @@ interface ContactFormProps {
   compact?: boolean;
 }
 
-type SubmitState = 'idle' | 'submitting' | 'sent' | 'draft';
+type SubmitState = 'idle' | 'submitting' | 'sent' | 'draft' | 'error';
 
 export default function ContactForm({
   idPrefix,
@@ -26,6 +26,7 @@ export default function ContactForm({
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [deliveryNotice, setDeliveryNotice] = useState<string | null>(null);
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
   const [copiedDraft, setCopiedDraft] = useState(false);
 
@@ -52,6 +53,7 @@ export default function ContactForm({
     setTopic(TOPICS[0]);
     setMessage('');
     setError(null);
+    setDeliveryNotice(null);
     setSubmitState('idle');
     setCopiedDraft(false);
   };
@@ -71,6 +73,7 @@ export default function ContactForm({
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
+    setDeliveryNotice(null);
 
     if (honeypot.trim().length > 0) {
       return;
@@ -95,6 +98,27 @@ export default function ContactForm({
 
     if (endpoint) {
       setSubmitState('submitting');
+      const isFormSubmit = endpoint.toLowerCase().includes('formsubmit.co');
+      const payload = isFormSubmit
+        ? {
+            name: trimmedName,
+            email: trimmedEmail,
+            topic,
+            message: trimmedMessage,
+            _subject: subject,
+            _replyto: trimmedEmail,
+            _template: 'table',
+            _honey: honeypot,
+          }
+        : {
+            name: trimmedName,
+            email: trimmedEmail,
+            topic,
+            message: trimmedMessage,
+            subject,
+            _replyto: trimmedEmail,
+          };
+
       try {
         const response = await fetch(endpoint, {
           method: 'POST',
@@ -102,24 +126,41 @@ export default function ContactForm({
             Accept: 'application/json',
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({
-            name: trimmedName,
-            email: trimmedEmail,
-            topic,
-            message: trimmedMessage,
-          }),
+          body: JSON.stringify(payload),
         });
 
-        if (!response.ok) {
-          throw new Error('Request failed');
+        let data: { success?: boolean | string; message?: string } | null = null;
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+
+        const rejected =
+          !response.ok ||
+          (data !== null && (data.success === false || data.success === 'false'));
+
+        if (rejected) {
+          const serverMsg = (data?.message ?? '').toLowerCase();
+          if (serverMsg.includes('activat')) {
+            setDeliveryNotice(
+              `This form needs a one-time email activation at ${PROFILE.email}. Please check that inbox for the confirmation link—meanwhile, you can send your message directly below.`
+            );
+          } else {
+            setDeliveryNotice(
+              `Automatic delivery could not be completed right now. Your message is saved below so you can open your email app or copy it to send to ${PROFILE.email}.`
+            );
+          }
+          setSubmitState('error');
+          return;
         }
 
         setSubmitState('sent');
       } catch {
-        setSubmitState('idle');
-        setError(
-          `Could not send automatically right now. Please email ${PROFILE.email} directly.`
+        setDeliveryNotice(
+          `Automatic delivery could not be reached from this browser. Your message is saved below so you can open your email app or copy it to send to ${PROFILE.email}.`
         );
+        setSubmitState('error');
       }
       return;
     }
@@ -147,8 +188,10 @@ export default function ContactForm({
           </h3>
         </div>
         <p className="text-sm leading-relaxed text-paper-secondary">
-          Thank you, {trimmedName}. Your message has been delivered and I will
-          reply to <span className="font-medium text-paper-ink">{trimmedEmail}</span>{' '}
+          Thank you, {trimmedName}. Your message has been sent to{' '}
+          <span className="font-medium text-paper-ink">{PROFILE.email}</span>{' '}
+          and I will reply to{' '}
+          <span className="font-medium text-paper-ink">{trimmedEmail}</span>{' '}
           shortly.
         </p>
         <button
@@ -163,7 +206,7 @@ export default function ContactForm({
     );
   }
 
-  if (submitState === 'draft') {
+  if (submitState === 'draft' || submitState === 'error') {
     return (
       <div
         role="status"
@@ -172,13 +215,19 @@ export default function ContactForm({
         <div className="flex items-center gap-2.5 text-oxblood">
           <Mail className="w-5 h-5 shrink-0" aria-hidden="true" />
           <h3 className="font-display text-xl font-medium text-paper-ink">
-            Email draft ready
+            {submitState === 'error' ? 'Send via email instead' : 'Email draft ready'}
           </h3>
         </div>
         <p className="text-sm leading-relaxed text-paper-secondary">
-          Your email app should open with this enquiry pre-filled to{' '}
-          <span className="font-medium text-paper-ink">{PROFILE.email}</span>.
-          If it did not open automatically, use the options below.
+          {submitState === 'error' && deliveryNotice ? (
+            deliveryNotice
+          ) : (
+            <>
+              Your email app should open with this enquiry pre-filled to{' '}
+              <span className="font-medium text-paper-ink">{PROFILE.email}</span>.
+              If it did not open automatically, use the options below.
+            </>
+          )}
         </p>
 
         <div className="p-3.5 bg-paper border border-paper-rule rounded-sm text-xs text-paper-secondary space-y-1">
@@ -219,11 +268,18 @@ export default function ContactForm({
 
           <button
             type="button"
-            onClick={handleReset}
+            onClick={() => {
+              if (submitState === 'error') {
+                setDeliveryNotice(null);
+                setSubmitState('idle');
+              } else {
+                handleReset();
+              }
+            }}
             className="inline-flex items-center gap-1.5 text-xs font-medium text-paper-muted hover:text-oxblood transition-colors cursor-pointer ml-auto"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            Edit or reset
+            {submitState === 'error' ? 'Back to form' : 'Edit or reset'}
           </button>
         </div>
       </div>
@@ -349,7 +405,7 @@ export default function ContactForm({
 
         <p className="text-xs text-paper-muted">
           {PROFILE.contactFormEndpoint
-            ? 'Sent securely via form endpoint.'
+            ? `Delivered directly to ${PROFILE.email}.`
             : 'Opens a pre-filled draft in your email app.'}
         </p>
       </div>

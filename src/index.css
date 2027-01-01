@@ -90,6 +90,11 @@
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+
   header,
   footer,
   #social,
@@ -97,31 +102,60 @@
   [role="dialog"],
   [role="group"],
   input[type="search"],
-  button {
+  button,
+  .print\:hidden {
     display: none !important;
   }
 
   body,
   html,
-  section {
+  main,
+  section,
+  aside {
     background: #ffffff !important;
     color: #14181f !important;
-    font-size: 10.5pt;
+    box-shadow: none !important;
   }
 
-  section * {
+  body,
+  html {
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+
+  section *,
+  aside * {
     color: #14181f !important;
+    background-color: transparent !important;
     border-color: #d4d4d8 !important;
+    box-shadow: none !important;
   }
 
   section {
-    padding-top: 1.25rem !important;
-    padding-bottom: 1.25rem !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+    border-bottom: 1px solid #d4d4d8 !important;
+  }
+
+  aside {
+    padding: 0.75rem 1rem !important;
+    border: 1px solid #d4d4d8 !important;
+    border-top: 2px solid #8b1e2d !important;
     break-inside: avoid;
   }
 
-  article {
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  article,
+  li,
+  dl > div {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   a {

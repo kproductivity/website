@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Printer } from 'lucide-react';
 import Header from './components/Header';
 import ExpertiseSection from './components/ExpertiseSection';
 import TimelineSection from './components/TimelineSection';
@@ -95,7 +95,7 @@ export default function App() {
                     {PROFILE.lead}
                   </p>
 
-                  <div className="mt-9 flex flex-wrap items-center gap-4">
+                  <div className="mt-9 flex flex-wrap items-center gap-4 print:hidden">
                     <a
                       href="#timeline"
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-ink-text bg-oxblood-btn hover:bg-oxblood-btn-hover rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark focus-visible:ring-offset-2 focus-visible:ring-offset-ink-canvas"
@@ -198,8 +198,15 @@ export default function App() {
                 </div>
 
                 <div className="mt-6 flex items-center justify-between gap-4 text-xs text-ink-muted font-mono-tabular">
-                  <span>Advisory &amp; Research</span>
-                  <span>Est. 1999</span>
+                  <span>Advisory &amp; Research · Est. 1999</span>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ink-text hover:text-oxblood-dark border border-ink-border hover:border-oxblood-dark/70 bg-ink-canvas px-3 py-1.5 rounded-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood-dark print:hidden"
+                  >
+                    <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+                    Save CV (PDF)
+                  </button>
                 </div>
               </aside>
             </div>
@@ -511,7 +518,7 @@ export default function App() {
               onClick={() => window.print()}
               className="hover:text-ink-text transition-colors cursor-pointer"
             >
-              Print CV
+              Save CV (PDF)
             </button>
             <button
               type="button"

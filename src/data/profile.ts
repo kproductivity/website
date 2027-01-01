@@ -63,10 +63,11 @@ export const PROFILE = {
   shortName: 'Francisco Marco-Serrano',
   handle: 'kproductivity',
   location: 'London, United Kingdom',
-  email: 'Francis.Marco@gmail.com',
-  // Optional: paste a Formspree/Web3Forms POST endpoint to submit enquiries silently in-page.
-  // Leave empty to open a pre-filled email draft (works statically on GitHub Pages).
-  contactFormEndpoint: '',
+  email: 'fmarco@kproductivity.com',
+  // Delivers submissions directly to fmarco@kproductivity.com from static GitHub Pages.
+  // First live submission triggers a one-time FormSubmit activation email in that inbox.
+  // You can also swap this for a Formspree or Web3Forms POST URL, or leave empty for mailto:.
+  contactFormEndpoint: 'https://formsubmit.co/ajax/fmarco@kproductivity.com',
   headline: 'Bridging economics, research, and enterprise analytics.',
   lead:
     'Principal in Data Analytics Consulting at EPAM Systems, economist, and published researcher. Over twenty-five years translating quantitative rigour—from econometrics and operational research to applied AI and commercial analytics—into measurable organisational outcomes.',

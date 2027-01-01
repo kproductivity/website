@@ -312,7 +312,7 @@ export default function PublicationsSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 print:hidden">
             <div className="relative h-56 lg:h-full min-h-[210px] w-full overflow-hidden rounded-sm border border-paper-rule bg-paper-bright">
               {!imgFailed ? (
                 <img
@@ -335,7 +335,7 @@ export default function PublicationsSection() {
         </div>
 
         {/* Interactive topic filter, format selector, and search */}
-        <div className="mt-8 space-y-4">
+        <div className="mt-8 space-y-4 print:hidden">
           <div
             role="group"
             aria-label="Filter publications by topic"

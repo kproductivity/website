@@ -19,7 +19,7 @@ npm run build
 
 All bio details, timeline entries, achievements, and writing links live in `src/data/profile.ts`, and the full Google Scholar publication bibliography (with APA and BibTeX citations) lives in `src/data/publications.ts`.
 
-Review and update any role details, direct article URLs, citation counts, or additional publications there before publishing. To enable silent in-page contact form submissions (instead of the static `mailto:` draft fallback), set `contactFormEndpoint` in `src/data/profile.ts` to a Formspree or Web3Forms POST URL.
+Review and update any role details, direct article URLs, citation counts, or additional publications there before publishing. The contact form is pre-configured to deliver directly to `fmarco@kproductivity.com` via FormSubmit (`contactFormEndpoint` in `src/data/profile.ts`)—the first live submission sends a one-time activation email to that inbox. You can also swap it for a Formspree or Web3Forms URL, or clear it to fall back to `mailto:`.
 
 ## GitHub Pages Deployment (`kproductivity.com`)
 
