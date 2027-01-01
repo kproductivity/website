@@ -71,7 +71,7 @@ export const PROFILE = {
   lead:
     'Principal in Data Analytics Consulting at EPAM Systems, economist, and published researcher. Over twenty-five years translating quantitative rigour—from econometrics and operational research to applied AI and commercial analytics—into measurable organisational outcomes.',
   bioExtended:
-    'Trained as an economist at the Universitat de València and affiliated in research with the Universitat Oberta de Catalunya (UOC) and Econcult, I have led data science and analytics teams across consulting, payments, media, financial information, and higher education. My work connects statistical foundations with commercial clarity—operating as an analytics translator between executive decision-makers and engineering teams.',
+    'Trained as an economist at the Universitat de València and affiliated in research with the Universitat Oberta de Catalunya (UOC) and Econcult, I have led analytics teams, managed international operations, and advised enterprise clients across consulting, payments, media, financial information, manufacturing, and higher education. My work connects statistical foundations with commercial clarity—operating as an analytics translator between executive decision-makers and engineering teams.',
   orcid: '0000-0003-1806-2624',
   links: [
     {
@@ -102,9 +102,9 @@ export const PROFILE = {
       context: 'Since 1999 across Spain, UK & Brazil',
     },
     {
-      value: '7 roles',
-      label: 'Senior industry & academic leadership',
-      context: 'EPAM (×2), PayPal, Essence, BJSS, IHS Markit, GSM',
+      value: '23 entries',
+      label: 'Career & academic milestones',
+      context: '10 professional · 13 academic roles & degrees',
     },
     {
       value: '37 works',
@@ -623,7 +623,7 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
       },
       {
         title: 'Cultural & Creative Industries',
-        context: 'Econcult · Independent consulting · Tourism & third sector',
+        context: 'Econcult · Independent consulting · Tourism, automotive & third sector',
       },
     ],
   },

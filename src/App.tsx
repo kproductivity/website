@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUpRight, Landmark } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import Header from './components/Header';
 import ExpertiseSection from './components/ExpertiseSection';
 import TimelineSection from './components/TimelineSection';
@@ -13,7 +13,6 @@ import {
   WRITING_AND_COMMENTARY,
   type SocialTile,
 } from './data/profile';
-import heroLondonImg from './assets/images/hero_london_editorial_1798491687714.jpg';
 
 function SocialMark({ id }: { id: SocialTile['id'] }) {
   if (id === 'linkedin') {
@@ -62,7 +61,6 @@ function SocialMark({ id }: { id: SocialTile['id'] }) {
 
 export default function App() {
   const [contactOpen, setContactOpen] = useState(false);
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   return (
     <div id="top" className="min-h-screen bg-paper text-paper-ink">
@@ -132,33 +130,78 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col">
-                <figure className="flex flex-col h-full m-0">
-                  <div className="relative h-80 sm:h-96 lg:h-full lg:min-h-[460px] w-full overflow-hidden rounded-sm border border-ink-border bg-ink-surface">
-                    {!heroImgFailed ? (
-                      <img
-                        src={heroLondonImg}
-                        alt="Contemporary limestone and glass London architecture photographed under cool overcast daylight"
-                        referrerPolicy="no-referrer"
-                        onError={() => setHeroImgFailed(true)}
-                        className="w-full h-full object-cover contrast-[1.04] brightness-[0.94]"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-ink-surface text-ink-muted">
-                        <Landmark className="w-8 h-8 mb-3 text-oxblood-dark" />
-                        <span className="font-display text-xl text-ink-text">
-                          {PROFILE.name}
-                        </span>
-                        <span className="mt-1 text-sm">{PROFILE.location}</span>
-                      </div>
-                    )}
-                  </div>
-                  <figcaption className="mt-3 flex items-center justify-between gap-4 text-xs text-ink-muted font-mono-tabular">
-                    <span>City of London · Advisory &amp; Research</span>
-                    <span>Est. 1999</span>
-                  </figcaption>
-                </figure>
-              </div>
+              <aside
+                aria-label="Profile dossier"
+                className="lg:col-span-5 flex flex-col justify-between bg-ink-surface border border-ink-border border-t-2 border-t-oxblood-dark rounded-sm p-7 md:p-8"
+              >
+                <div>
+                  <p className="font-mono-tabular text-[11px] font-medium text-oxblood-dark">
+                    Profile Dossier
+                  </p>
+                  <p className="mt-2 font-display text-2xl font-medium tracking-tight text-ink-text">
+                    {PROFILE.name}
+                  </p>
+
+                  <dl className="mt-6 divide-y divide-ink-border border-t border-b border-ink-border text-sm">
+                    <div className="py-3 flex flex-col gap-0.5">
+                      <dt className="font-mono-tabular text-[11px] text-ink-muted">
+                        Current Role
+                      </dt>
+                      <dd className="text-ink-text font-medium">
+                        Principal, Data Analytics Consulting · EPAM Systems
+                      </dd>
+                    </div>
+                    <div className="py-3 flex flex-col gap-0.5">
+                      <dt className="font-mono-tabular text-[11px] text-ink-muted">
+                        Base
+                      </dt>
+                      <dd className="text-ink-secondary">{PROFILE.location}</dd>
+                    </div>
+                    <div className="py-3 flex flex-col gap-0.5">
+                      <dt className="font-mono-tabular text-[11px] text-ink-muted">
+                        Career Geography
+                      </dt>
+                      <dd className="text-ink-secondary">
+                        Spain · United Kingdom · Brazil
+                      </dd>
+                    </div>
+                    <div className="py-3 flex flex-col gap-0.5">
+                      <dt className="font-mono-tabular text-[11px] text-ink-muted">
+                        Academic Training
+                      </dt>
+                      <dd className="text-ink-secondary">
+                        Universitat de València · UOC
+                      </dd>
+                    </div>
+                    <div className="py-3 flex flex-col gap-0.5">
+                      <dt className="font-mono-tabular text-[11px] text-ink-muted">
+                        ORCID
+                      </dt>
+                      <dd className="font-mono-tabular text-xs text-ink-secondary">
+                        {PROFILE.orcid}
+                      </dd>
+                    </div>
+                    <div className="py-3 flex flex-col gap-0.5">
+                      <dt className="font-mono-tabular text-[11px] text-ink-muted">
+                        Correspondence
+                      </dt>
+                      <dd>
+                        <a
+                          href={`mailto:${PROFILE.email}`}
+                          className="text-ink-text hover:text-oxblood-dark underline-offset-4 hover:underline transition-colors"
+                        >
+                          {PROFILE.email}
+                        </a>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div className="mt-6 flex items-center justify-between gap-4 text-xs text-ink-muted font-mono-tabular">
+                  <span>Advisory &amp; Research</span>
+                  <span>Est. 1999</span>
+                </div>
+              </aside>
             </div>
 
             {/* Broadsheet ruled 4-column index strip */}
@@ -435,7 +478,7 @@ export default function App() {
               {PROFILE.name}
             </p>
             <p className="mt-1 font-mono-tabular text-xs text-ink-muted">
-              &copy; 2026 {PROFILE.name} · kproductivity.com
+              &copy; 2027 {PROFILE.name} · kproductivity.com
             </p>
           </div>
 

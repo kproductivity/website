@@ -1,5 +1,5 @@
 {
   "name": "kproductivity Website",
-  "description": "Minimal web server scaffold for the imported kproductivity/website repository.",
+  "description": "Personal professional and academic website for Francisco Marco-Serrano (kproductivity.com), built with React, Vite, and Tailwind CSS for GitHub Pages.",
   "requestFramePermissions": []
 }
