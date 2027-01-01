@@ -231,7 +231,7 @@ export default function TimelineSection() {
               <h3 className="text-sm font-semibold text-paper-ink pb-3 mb-7 border-b-2 border-paper-ink flex items-baseline justify-between gap-4">
                 <span>Professional Experience</span>
                 <span className="font-mono-tabular font-normal text-xs text-paper-muted">
-                  2007–Present
+                  2000–Present
                 </span>
               </h3>
               <div>

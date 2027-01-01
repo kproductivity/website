@@ -96,7 +96,7 @@ export const PROFILE = {
     {
       value: '25+ yrs',
       label: 'Economics & quantitative work',
-      context: 'Since 1999 across Spain & UK',
+      context: 'Since 1999 across Spain, UK & Brazil',
     },
     {
       value: '7 roles',
@@ -225,6 +225,53 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
       'Worked primarily in creative industries and tourism sectors, alongside projects in automotive and the third sector.',
       'Applied methods & tools: Mathematical productivity & efficiency analysis, Input–Output models, Desk research, Semistructured interviews, Computer aided web interviewing (CAWI), Computer aided telephone interviewing (CATI), Statistical sampling and analysis.',
     ],
+  },
+  {
+    id: 'esmalglass-brazil',
+    track: 'professional',
+    role: 'Overseas Branch Director',
+    organization: 'Esmalglass-Itaca Grupo',
+    location: 'Brazil',
+    period: 'Jan 2006 – Sep 2007',
+    sortYear: 2007.7,
+    context: 'Full-time · International Secondment',
+    summary:
+      'Seconded to Brazil, managing the two Brazilian branches of Esmalglass-Itaca Group, a market leader in glazes and stains for ceramics (at the time co-owned by international investor 3i).',
+    highlights: [
+      'Managed customer and supplier relations alongside market responsibilities including P&L, commercial activities, and quota setting.',
+      'Reported directly to the CEO and CFO.',
+      'Key skills: Forecasting, Data Quality, Team Leadership, Stakeholder Management, Business Intelligence.',
+    ],
+  },
+  {
+    id: 'esmalglass-uk',
+    track: 'professional',
+    role: 'Overseas Branch Director',
+    organization: 'Esmalglass-Itaca Grupo',
+    location: 'Uttoxeter, UK',
+    period: 'Jan 2002 – Dec 2005',
+    sortYear: 2005.95,
+    context: 'Full-time · Manufacturing Operations',
+    summary:
+      'Started secondment in the United Kingdom, managing a manufacturing facility and local branch operations.',
+    highlights: [
+      'Managed customer and supplier relations alongside market responsibilities including P&L, commercial activities, and quota setting.',
+      'Reported directly to the CEO and CFO.',
+      'Key skills: Forecasting, Data Quality, Team Leadership, Stakeholder Management, Business Intelligence.',
+    ],
+  },
+  {
+    id: 'esmalglass-controller',
+    track: 'professional',
+    role: 'Assistant Controller',
+    organization: 'Esmalglass-Itaca Grupo',
+    location: 'Vila-real, Spain',
+    period: 'Dec 2000 – Dec 2001',
+    sortYear: 2001.95,
+    context: 'Full-time · Financial Control',
+    summary:
+      'Full-time financial controlling role at Esmalglass-Itaca Grupo prior to international secondments in the United Kingdom and Brazil.',
+    highlights: [],
   },
   {
     id: 'liverpool-lecturer',
@@ -560,8 +607,8 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
         context: 'BJSS Ltd · PayPal Merchant Analytics',
       },
       {
-        title: 'Utilities & Regulated Sectors',
-        context: 'BJSS Ltd · Proof-of-concept delivery',
+        title: 'Manufacturing, Utilities & Regulated',
+        context: 'Esmalglass-Itaca (Ceramics) · BJSS Ltd',
       },
       {
         title: 'Higher Education & Research',
@@ -591,7 +638,7 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
       },
       {
         title: 'Machine Learning & Predictive Modelling',
-        context: 'Reproducible pipelines on commercial datasets',
+        context: 'Forecasting, data quality & reproducible pipelines',
       },
       {
         title: 'Applied AI & Solution Strategy',
@@ -611,11 +658,11 @@ export const EXPERTISE_GROUPS: ExpertiseGroup[] = [
       },
       {
         title: 'Data Strategy & Analytics Translation',
-        context: 'Bridging executive goals & engineering teams',
+        context: 'Business intelligence, stakeholder management & executive alignment',
       },
       {
-        title: 'Teaching, Governance & Communication',
-        context: 'Statistics, programming & academic KPI reporting',
+        title: 'Team Leadership, Teaching & Governance',
+        context: 'Mentoring, academic KPIs, statistics & programming',
       },
     ],
   },
